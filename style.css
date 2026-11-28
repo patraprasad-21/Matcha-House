@@ -1,1 +1,37 @@
+body{
+    font-family: Segoe UI, sans-serif;
+}
 
+.hero{
+    height:90vh;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+    text-align:center;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,0.5),
+    rgba(0,0,0,0.5)
+    ),
+
+    url("https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=1600");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.card{
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+footer{
+    margin-top:40px;
+}
