@@ -1,99 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery | Matcha House</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Gallery | Matcha House Bangalore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-
-        <a class="navbar-brand fw-bold" href="index.html">
-            🍵 Matcha House
-        </a>
-
-        <div class="navbar-nav ms-auto">
-            <a class="nav-link" href="index.html">Home</a>
-            <a class="nav-link" href="about.html">About</a>
-            <a class="nav-link" href="menu.html">Menu</a>
-            <a class="nav-link active" href="gallery.html">Gallery</a>
-            <a class="nav-link" href="contact.html">Contact</a>
+    <!-- Sticky Top Navigation Bar -->
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="brand-name">Matcha House</a>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false">Menu</button>
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="menu.html" class="nav-link">Menu</a>
+                <a href="gallery.html" class="nav-link active">Gallery</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
         </div>
+    </header>
 
+    <main>
+        <!-- Page Banner -->
+        <section class="page-banner">
+            <div class="container">
+                <p class="eyebrow-tag">Inside the Café</p>
+                <h1 class="page-title">Matcha House Gallery</h1>
+                <p class="readable-text">Click any photo below or use the buttons to preview our drinks, bakes, and space.</p>
+            </div>
+        </section>
+
+        <!-- Interactive Featured Photo Viewer -->
+        <section class="section-block">
+            <div class="container">
+                <div class="gallery-viewer">
+                    <img src="images/gallery-1.webp" alt="Ceremonial Matcha prepared at Matcha House" id="featured-image" width="800" height="480">
+                    <div class="viewer-bar">
+                        <p class="viewer-caption" id="featured-caption">1 / 6 &mdash; Ceremonial Matcha whisked fresh to order</p>
+                        <div class="viewer-controls">
+                            <button type="button" class="btn btn-secondary" id="prev-slide">Previous</button>
+                            <button type="button" class="btn btn-primary" id="next-slide">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6-Photo Thumbnail Grid -->
+                <div class="three-col-grid gallery-grid" id="gallery-grid">
+                    <article class="card gallery-card active-thumb" data-index="0">
+                        <img src="images/gallery-1.webp" alt="Ceremonial Matcha prepared at Matcha House" width="340" height="240">
+                        <h2 class="card-title">Ceremonial Matcha</h2>
+                        <p class="readable-text">Whisked fresh to order (&#8377;279).</p>
+                    </article>
+
+                    <article class="card gallery-card" data-index="1">
+                        <img src="images/gallery-2.webp" alt="Caffè Latte and Cappuccino served in ceramic cups" width="340" height="240">
+                        <h2 class="card-title">Espresso &amp; Lattes</h2>
+                        <p class="readable-text">Caffè Latte (&#8377;119) and Cappuccino (&#8377;89).</p>
+                    </article>
+
+                    <article class="card gallery-card" data-index="2">
+                        <img src="images/gallery-3.webp" alt="Chocolate Chip Cookies, Tiramisu, and Cheesecake" width="340" height="240">
+                        <h2 class="card-title">Fresh Desserts &amp; Cookies</h2>
+                        <p class="readable-text">Cheesecake, Tiramisu, and warm cookies.</p>
+                    </article>
+
+                    <article class="card gallery-card" data-index="3">
+                        <img src="images/gallery-4.webp" alt="Apple Yuzu Tea and Peach Iced Tea with ice" width="340" height="240">
+                        <h2 class="card-title">Iced Fruit Teas</h2>
+                        <p class="readable-text">Apple Yuzu Tea (&#8377;149) and Peach Iced Tea (&#8377;99).</p>
+                    </article>
+
+                    <article class="card gallery-card" data-index="4">
+                        <img src="images/gallery-5.webp" alt="Gelato Matcha Latte and Black Sugar Boba Latte" width="340" height="240">
+                        <h2 class="card-title">Cold Specialty Drinks</h2>
+                        <p class="readable-text">Gelato Matcha Latte and Black Sugar Boba Latte.</p>
+                    </article>
+
+                    <article class="card gallery-card" data-index="5">
+                        <img src="images/gallery-6.webp" alt="Calm seating corner inside Matcha House Kalyan Nagar" width="340" height="240">
+                        <h2 class="card-title">Kalyan Nagar Café Space</h2>
+                        <p class="readable-text">Comfortable seating for studying and relaxing.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sticky Bottom Mobile Quick CTA -->
+    <div class="sticky-cta-bar">
+        <a href="tel:+917093622317" class="sticky-cta-link">Call: +91 7093622317</a>
+        <a href="menu.html" class="sticky-cta-link sticky-cta-accent">Order / View Menu</a>
     </div>
-</nav>
 
-<section class="container py-5">
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h2 class="footer-heading">Matcha House</h2>
+                <p class="readable-text">Ceremonial matcha, specialty coffee, and handcrafted desserts in Bangalore.</p>
+            </div>
 
-    <h1 class="text-center mb-5">
-        Our Gallery
-    </h1>
+            <div>
+                <h2 class="footer-heading">Quick Links</h2>
+                <ul class="footer-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="menu.html">Full Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact &amp; Hours</a></li>
+                </ul>
+            </div>
 
-    <div class="row g-4">
-
-        <div class="col-md-4">
-            <img
-                src="https://picsum.photos/600/400?random=1"
-                class="img-fluid rounded shadow"
-                alt="Gallery Image">
+            <div>
+                <h2 class="footer-heading">Visit &amp; Contact</h2>
+                <ul class="footer-list">
+                    <li>Kammanahalli, Kalyan Nagar, Bangalore</li>
+                    <li>[TO REPLACE: Full Street Address &amp; Landmark]</li>
+                    <li>Hours: 7:00 AM – 9:00 PM (Daily)</li>
+                    <li>Phone: <a href="tel:+917093622317">+91 7093622317</a></li>
+                    <li>Email: <a href="mailto:patraprasad599@gmail.com">patraprasad599@gmail.com</a></li>
+                    <li>Instagram: [TO REPLACE: @instagram_handle]</li>
+                </ul>
+            </div>
         </div>
-
-        <div class="col-md-4">
-            <img
-                src="https://picsum.photos/600/400?random=2"
-                class="img-fluid rounded shadow"
-                alt="Gallery Image">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Matcha House, Bangalore. All rights reserved.</p>
         </div>
+    </footer>
 
-        <div class="col-md-4">
-            <img
-                src="https://picsum.photos/600/400?random=3"
-                class="img-fluid rounded shadow"
-                alt="Gallery Image">
-        </div>
-
-        <div class="col-md-4">
-            <img
-                src="https://picsum.photos/600/400?random=4"
-                class="img-fluid rounded shadow"
-                alt="Gallery Image">
-        </div>
-
-        <div class="col-md-4">
-            <img
-                src="https://picsum.photos/600/400?random=5"
-                class="img-fluid rounded shadow"
-                alt="Gallery Image">
-        </div>
-
-        <div class="col-md-4">
-            <img
-                src="https://picsum.photos/600/400?random=6"
-                class="img-fluid rounded shadow"
-                alt="Gallery Image">
-        </div>
-
-    </div>
-
-</section>
-
-<footer class="bg-dark text-white text-center py-4">
-
-    <h5>Matcha House</h5>
-
-    <p>Crafted Matcha. Specialty Coffee. Meaningful Moments.</p>
-
-    <p>Designed & Developed by Patra Prasad</p>
-
-</footer>
-
+    <script src="script.js"></script>
 </body>
-
 </html>
