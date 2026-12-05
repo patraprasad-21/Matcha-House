@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu &amp; Prices | Matcha House Bangalore</title>
+    <title>Menu | Matcha House Bangalore</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Sticky Top Navigation Bar -->
+    <!-- Sticky Editorial Navigation Bar -->
     <header class="site-header">
         <div class="container navbar">
             <a href="index.html" class="brand-name">Matcha House</a>
@@ -22,23 +22,23 @@
                 <a href="gallery.html" class="nav-link">Gallery</a>
                 <a href="contact.html" class="nav-link">Contact</a>
             </nav>
+            <a href="mailto:patraprasad599@gmail.com" class="header-contact">patraprasad599@gmail.com</a>
         </div>
     </header>
 
     <main>
-        <!-- Page Banner -->
-        <section class="page-banner">
+        <!-- Page Header -->
+        <section class="hero-section">
             <div class="container">
-                <p class="eyebrow-tag">Freshly Crafted Daily</p>
-                <h1 class="page-title">Matcha House Menu</h1>
-                <p class="readable-text">Filter by category below or browse our complete beverage, cookie, and dessert lineup.</p>
+                <p class="section-index">01 &middot; Menu</p>
+                <h1 class="page-title">Drinks, cookies, and desserts.</h1>
+                <p class="readable-text">Filter by category below or check the full price table at the bottom.</p>
             </div>
         </section>
 
-        <!-- Interactive Menu Filter & Cards -->
+        <!-- Filterable Menu Cards -->
         <section class="section-block">
             <div class="container">
-                <!-- Category Filter Buttons (Controlled by script.js) -->
                 <div class="filter-bar" id="menu-filters">
                     <button type="button" class="filter-btn active" data-category="all">All Items</button>
                     <button type="button" class="filter-btn" data-category="matcha-coffee">Matcha &amp; Coffee</button>
@@ -47,233 +47,230 @@
                     <button type="button" class="filter-btn" data-category="desserts">Desserts &amp; Cookies</button>
                 </div>
 
-                <p class="filter-status" id="filter-status">Showing all 29 menu items</p>
+                <p class="filter-status" id="filter-status">Showing 29 menu items</p>
 
-                <!-- Menu Item Cards Grid -->
                 <div class="three-col-grid" id="menu-grid">
-                    <!-- Category 1: Matcha & Coffee -->
+                    <!-- Matcha & Coffee -->
                     <article class="card menu-card" data-category="matcha-coffee">
-                        <span class="category-badge">Matcha &amp; Coffee</span>
+                        <p class="card-num">Matcha &amp; Coffee</p>
                         <h2 class="card-title">Matcha</h2>
                         <p class="readable-text">Traditional ceremonial matcha whisked to order.</p>
                         <p class="price-tag">&#8377;279</p>
                     </article>
 
                     <article class="card menu-card" data-category="matcha-coffee">
-                        <span class="category-badge">Matcha &amp; Coffee</span>
+                        <p class="card-num">Matcha &amp; Coffee</p>
                         <h2 class="card-title">Gelato Matcha Latte</h2>
                         <p class="readable-text">Chilled milk latte topped with smooth gelato and matcha.</p>
                         <p class="price-tag">&#8377;149</p>
                     </article>
 
                     <article class="card menu-card" data-category="matcha-coffee">
-                        <span class="category-badge">Matcha &amp; Coffee</span>
-                        <h2 class="card-title">Decaffeinated Caffè Latte</h2>
-                        <p class="readable-text">Smooth decaf espresso with steamed milk for any hour.</p>
+                        <p class="card-num">Matcha &amp; Coffee</p>
+                        <h2 class="card-title">Decaffeinated Caffe Latte</h2>
+                        <p class="readable-text">Smooth decaf espresso with steamed milk.</p>
                         <p class="price-tag">&#8377;139</p>
                     </article>
 
                     <article class="card menu-card" data-category="matcha-coffee">
-                        <span class="category-badge">Matcha &amp; Coffee</span>
+                        <p class="card-num">Matcha &amp; Coffee</p>
                         <h2 class="card-title">Mocha</h2>
-                        <p class="readable-text">Rich espresso blended with dark chocolate and steamed milk.</p>
+                        <p class="readable-text">Rich espresso blended with chocolate and steamed milk.</p>
                         <p class="price-tag">&#8377;129</p>
                     </article>
 
                     <article class="card menu-card" data-category="matcha-coffee">
-                        <span class="category-badge">Matcha &amp; Coffee</span>
-                        <h2 class="card-title">Caffè Latte</h2>
-                        <p class="readable-text">Classic balanced espresso with silky micro-foam milk.</p>
+                        <p class="card-num">Matcha &amp; Coffee</p>
+                        <h2 class="card-title">Caffe Latte</h2>
+                        <p class="readable-text">Classic espresso with silky steamed milk.</p>
                         <p class="price-tag">&#8377;119</p>
                     </article>
 
                     <article class="card menu-card" data-category="matcha-coffee">
-                        <span class="category-badge">Matcha &amp; Coffee</span>
+                        <p class="card-num">Matcha &amp; Coffee</p>
                         <h2 class="card-title">Iced Americano</h2>
-                        <p class="readable-text">Bold double espresso poured over chilled water and ice.</p>
+                        <p class="readable-text">Espresso poured over chilled water and ice.</p>
                         <p class="price-tag">&#8377;99</p>
                     </article>
 
                     <article class="card menu-card" data-category="matcha-coffee">
-                        <span class="category-badge">Matcha &amp; Coffee</span>
+                        <p class="card-num">Matcha &amp; Coffee</p>
                         <h2 class="card-title">Vanilla Latte</h2>
-                        <p class="readable-text">Espresso and steamed milk infused with sweet vanilla.</p>
+                        <p class="readable-text">Espresso and steamed milk with sweet vanilla.</p>
                         <p class="price-tag">&#8377;99</p>
                     </article>
 
                     <article class="card menu-card" data-category="matcha-coffee">
-                        <span class="category-badge">Matcha &amp; Coffee</span>
+                        <p class="card-num">Matcha &amp; Coffee</p>
                         <h2 class="card-title">Cappuccino</h2>
-                        <p class="readable-text">Rich espresso topped with thick, airy steamed milk foam.</p>
+                        <p class="readable-text">Rich espresso topped with airy milk foam.</p>
                         <p class="price-tag">&#8377;89</p>
                     </article>
 
-                    <!-- Category 2: Frappes & Specialty Beverages -->
+                    <!-- Frappes & Specialty Beverages -->
                     <article class="card menu-card" data-category="frappes">
-                        <span class="category-badge">Frappes &amp; Specials</span>
+                        <p class="card-num">Frappes &amp; Specials</p>
                         <h2 class="card-title">Matcha Frappe</h2>
-                        <p class="readable-text">Ice-blended creamy matcha drink with a refreshing finish.</p>
+                        <p class="readable-text">Ice-blended creamy matcha drink.</p>
                         <p class="price-tag">&#8377;129</p>
                     </article>
 
                     <article class="card menu-card" data-category="frappes">
-                        <span class="category-badge">Frappes &amp; Specials</span>
+                        <p class="card-num">Frappes &amp; Specials</p>
                         <h2 class="card-title">Black Sugar Boba Latte</h2>
-                        <p class="readable-text">Caramelized brown sugar milk latte with chewy tapioca boba.</p>
+                        <p class="readable-text">Brown sugar milk latte with chewy boba pearls.</p>
                         <p class="price-tag">&#8377;129</p>
                     </article>
 
                     <article class="card menu-card" data-category="frappes">
-                        <span class="category-badge">Frappes &amp; Specials</span>
+                        <p class="card-num">Frappes &amp; Specials</p>
                         <h2 class="card-title">Strawberry Cookie Frappe</h2>
-                        <p class="readable-text">Blended strawberry cream frappe topped with cookie crumble.</p>
+                        <p class="readable-text">Strawberry cream frappe topped with cookie crumbs.</p>
                         <p class="price-tag">&#8377;119</p>
                     </article>
 
                     <article class="card menu-card" data-category="frappes">
-                        <span class="category-badge">Frappes &amp; Specials</span>
+                        <p class="card-num">Frappes &amp; Specials</p>
                         <h2 class="card-title">Blueberry Yogurt Smoothie</h2>
-                        <p class="readable-text">Chilled yogurt smoothie blended with sweet blueberries.</p>
+                        <p class="readable-text">Chilled yogurt smoothie blended with blueberries.</p>
                         <p class="price-tag">&#8377;99</p>
                     </article>
 
                     <article class="card menu-card" data-category="frappes">
-                        <span class="category-badge">Frappes &amp; Specials</span>
+                        <p class="card-num">Frappes &amp; Specials</p>
                         <h2 class="card-title">Oreo Chocolate Latte</h2>
-                        <p class="readable-text">Chilled chocolate milk latte blended with crushed Oreo cookies.</p>
+                        <p class="readable-text">Chocolate milk latte with crushed Oreo cookies.</p>
                         <p class="price-tag">&#8377;99</p>
                     </article>
 
-                    <!-- Category 3: Iced & Specialty Teas -->
+                    <!-- Iced & Specialty Teas -->
                     <article class="card menu-card" data-category="teas">
-                        <span class="category-badge">Iced &amp; Specialty Teas</span>
+                        <p class="card-num">Iced &amp; Specialty Teas</p>
                         <h2 class="card-title">Apple Yuzu Tea</h2>
-                        <p class="readable-text">Crisp apple paired with fragrant citrus yuzu over ice.</p>
+                        <p class="readable-text">Crisp apple tea with citrus yuzu over ice.</p>
                         <p class="price-tag">&#8377;149</p>
                     </article>
 
                     <article class="card menu-card" data-category="teas">
-                        <span class="category-badge">Iced &amp; Specialty Teas</span>
+                        <p class="card-num">Iced &amp; Specialty Teas</p>
                         <h2 class="card-title">Iced Tea</h2>
-                        <p class="readable-text">Freshly brewed chilled house tea served crisp over ice.</p>
+                        <p class="readable-text">Freshly brewed chilled house tea over ice.</p>
                         <p class="price-tag">&#8377;119</p>
                     </article>
 
                     <article class="card menu-card" data-category="teas">
-                        <span class="category-badge">Iced &amp; Specialty Teas</span>
+                        <p class="card-num">Iced &amp; Specialty Teas</p>
                         <h2 class="card-title">Honey Citrus Black Tea</h2>
-                        <p class="readable-text">Full-bodied black tea balanced with natural honey and citrus.</p>
+                        <p class="readable-text">Black tea balanced with honey and citrus.</p>
                         <p class="price-tag">&#8377;119</p>
                     </article>
 
                     <article class="card menu-card" data-category="teas">
-                        <span class="category-badge">Iced &amp; Specialty Teas</span>
+                        <p class="card-num">Iced &amp; Specialty Teas</p>
                         <h2 class="card-title">Peach Iced Tea</h2>
-                        <p class="readable-text">Refreshing black tea infused with sweet orchard peach.</p>
+                        <p class="readable-text">Refreshing black tea with sweet peach flavor.</p>
                         <p class="price-tag">&#8377;99</p>
                     </article>
 
                     <article class="card menu-card" data-category="teas">
-                        <span class="category-badge">Iced &amp; Specialty Teas</span>
+                        <p class="card-num">Iced &amp; Specialty Teas</p>
                         <h2 class="card-title">Zero Iced Tea</h2>
-                        <p class="readable-text">Light, crisp zero-sugar iced tea for a clean refreshment.</p>
+                        <p class="readable-text">Light zero-sugar iced tea served chilled.</p>
                         <p class="price-tag">&#8377;89</p>
                     </article>
 
-                    <!-- Category 4: Desserts, Cookies & Pastries -->
+                    <!-- Desserts & Cookies -->
                     <article class="card menu-card" data-category="desserts">
-                        <span class="category-badge">Desserts &amp; Cookies</span>
+                        <p class="card-num">Desserts &amp; Cookies</p>
                         <h2 class="card-title">Cheesecake</h2>
-                        <p class="readable-text">Creamy baked cheesecake slice on a buttery biscuit crust.</p>
+                        <p class="readable-text">Creamy baked cheesecake on a biscuit base.</p>
                         <p class="price-tag">&#8377;99</p>
                     </article>
 
                     <article class="card menu-card" data-category="desserts">
-                        <span class="category-badge">Desserts &amp; Cookies</span>
+                        <p class="card-num">Desserts &amp; Cookies</p>
                         <h2 class="card-title">Tiramisu</h2>
-                        <p class="readable-text">Espresso-soaked sponge layered with mascarpone cream.</p>
+                        <p class="readable-text">Coffee-soaked layers with rich cream finish.</p>
                         <p class="price-tag">&#8377;99</p>
                     </article>
 
                     <article class="card menu-card" data-category="desserts">
-                        <span class="category-badge">Desserts &amp; Cookies</span>
+                        <p class="card-num">Desserts &amp; Cookies</p>
                         <h2 class="card-title">Chocolate Mousse Cake</h2>
-                        <p class="readable-text">Light, airy dark chocolate mousse layered over soft sponge.</p>
+                        <p class="readable-text">Smooth chocolate mousse over soft cake.</p>
                         <p class="price-tag">&#8377;99</p>
                     </article>
 
                     <article class="card menu-card" data-category="desserts">
-                        <span class="category-badge">Desserts &amp; Cookies</span>
+                        <p class="card-num">Desserts &amp; Cookies</p>
                         <h2 class="card-title">Choco Lava Cake</h2>
-                        <p class="readable-text">Warm chocolate cake with a rich molten fudge center.</p>
+                        <p class="readable-text">Warm chocolate cake with a molten center.</p>
                         <p class="price-tag">&#8377;99</p>
                     </article>
 
                     <article class="card menu-card" data-category="desserts">
-                        <span class="category-badge">Desserts &amp; Cookies</span>
+                        <p class="card-num">Desserts &amp; Cookies</p>
                         <h2 class="card-title">Chocolate S&#8217;more Cookie</h2>
-                        <p class="readable-text">Soft-baked chocolate cookie topped with toasted marshmallow.</p>
+                        <p class="readable-text">Chocolate cookie topped with toasted marshmallow.</p>
                         <p class="price-tag">&#8377;89</p>
                     </article>
 
                     <article class="card menu-card" data-category="desserts">
-                        <span class="category-badge">Desserts &amp; Cookies</span>
+                        <p class="card-num">Desserts &amp; Cookies</p>
                         <h2 class="card-title">Butter Salted Jelly Croissant</h2>
-                        <p class="readable-text">Flaky golden butter croissant with a sweet-salted jelly filling.</p>
+                        <p class="readable-text">Flaky butter croissant with sweet-salted jelly.</p>
                         <p class="price-tag">&#8377;89</p>
                     </article>
 
                     <article class="card menu-card" data-category="desserts">
-                        <span class="category-badge">Desserts &amp; Cookies</span>
+                        <p class="card-num">Desserts &amp; Cookies</p>
                         <h2 class="card-title">Macaron</h2>
-                        <p class="readable-text">Delicate crisp almond meringue shell with creamy filling.</p>
+                        <p class="readable-text">Crisp almond meringue shell with smooth filling.</p>
                         <p class="price-tag">&#8377;69</p>
                     </article>
 
                     <article class="card menu-card" data-category="desserts">
-                        <span class="category-badge">Desserts &amp; Cookies</span>
-                        <h2 class="card-title">Unicorn Frappé Macaron</h2>
-                        <p class="readable-text">Pastel swirl macaron with sweet cream frappé ganache.</p>
+                        <p class="card-num">Desserts &amp; Cookies</p>
+                        <h2 class="card-title">Unicorn Frappe Macaron</h2>
+                        <p class="readable-text">Colorful macaron with sweet cream filling.</p>
                         <p class="price-tag">&#8377;59</p>
                     </article>
 
                     <article class="card menu-card" data-category="desserts">
-                        <span class="category-badge">Desserts &amp; Cookies</span>
+                        <p class="card-num">Desserts &amp; Cookies</p>
                         <h2 class="card-title">Chocolate Chip Cookie</h2>
-                        <p class="readable-text">Freshly baked golden cookie loaded with chocolate chips.</p>
+                        <p class="readable-text">Golden baked cookie filled with chocolate chips.</p>
                         <p class="price-tag">&#8377;39</p>
                     </article>
 
                     <article class="card menu-card" data-category="desserts">
-                        <span class="category-badge">Desserts &amp; Cookies</span>
+                        <p class="card-num">Desserts &amp; Cookies</p>
                         <h2 class="card-title">Coconut Cookies</h2>
-                        <p class="readable-text">Crisp, fragrant roasted coconut cookies baked in-house.</p>
+                        <p class="readable-text">Crisp roasted coconut cookies baked daily.</p>
                         <p class="price-tag">&#8377;39</p>
                     </article>
 
                     <article class="card menu-card" data-category="desserts">
-                        <span class="category-badge">Desserts &amp; Cookies</span>
+                        <p class="card-num">Desserts &amp; Cookies</p>
                         <h2 class="card-title">Yogurt Gelato Berry Acai Bowl</h2>
-                        <p class="readable-text">Chilled acai and yogurt gelato bowl topped with berries.</p>
+                        <p class="readable-text">Chilled yogurt gelato and acai bowl with berries.</p>
                         <p class="price-tag">[TO REPLACE: Price]</p>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Semantic Price Reference Table -->
+        <!-- Price Reference Table -->
         <section class="section-block section-tinted">
             <div class="container">
-                <div class="section-heading">
-                    <h2 class="section-title">Quick Price List</h2>
-                    <p class="readable-text">At-a-glance menu pricing table in Indian Rupees (INR).</p>
-                </div>
+                <p class="section-index">02 &middot; Price Sheet</p>
+                <h2 class="section-title">Quick reference table.</h2>
 
                 <div class="table-wrapper">
                     <table class="price-table">
                         <thead>
                             <tr>
-                                <th>Menu Item</th>
+                                <th>Items</th>
                                 <th>Category</th>
                                 <th>Price</th>
                             </tr>
@@ -285,12 +282,12 @@
                                 <td>&#8377;279</td>
                             </tr>
                             <tr>
-                                <td>Gelato Matcha Latte</td>
-                                <td>Matcha &amp; Coffee</td>
+                                <td>Gelato Matcha Latte / Apple Yuzu Tea</td>
+                                <td>Matcha &amp; Tea</td>
                                 <td>&#8377;149</td>
                             </tr>
                             <tr>
-                                <td>Decaffeinated Caffè Latte</td>
+                                <td>Decaffeinated Caffe Latte</td>
                                 <td>Matcha &amp; Coffee</td>
                                 <td>&#8377;139</td>
                             </tr>
@@ -300,19 +297,14 @@
                                 <td>&#8377;129</td>
                             </tr>
                             <tr>
-                                <td>Caffè Latte / Strawberry Cookie Frappe / Iced Tea / Honey Citrus Black Tea</td>
-                                <td>Coffee, Frappes &amp; Teas</td>
+                                <td>Caffe Latte / Strawberry Cookie Frappe / Iced Tea / Honey Citrus Black Tea</td>
+                                <td>Drinks &amp; Teas</td>
                                 <td>&#8377;119</td>
                             </tr>
                             <tr>
                                 <td>Iced Americano / Vanilla Latte / Blueberry Yogurt Smoothie / Oreo Chocolate Latte / Peach Iced Tea</td>
-                                <td>Beverages</td>
+                                <td>Drinks &amp; Teas</td>
                                 <td>&#8377;99</td>
-                            </tr>
-                            <tr>
-                                <td>Cappuccino / Zero Iced Tea</td>
-                                <td>Coffee &amp; Tea</td>
-                                <td>&#8377;89</td>
                             </tr>
                             <tr>
                                 <td>Cheesecake / Tiramisu / Chocolate Mousse Cake / Choco Lava Cake</td>
@@ -320,12 +312,12 @@
                                 <td>&#8377;99</td>
                             </tr>
                             <tr>
-                                <td>Chocolate S&#8217;more Cookie / Butter Salted Jelly Croissant</td>
-                                <td>Cookies &amp; Pastries</td>
+                                <td>Cappuccino / Zero Iced Tea / Chocolate S&#8217;more Cookie / Butter Salted Jelly Croissant</td>
+                                <td>Drinks &amp; Bakes</td>
                                 <td>&#8377;89</td>
                             </tr>
                             <tr>
-                                <td>Macaron / Unicorn Frappé Macaron</td>
+                                <td>Macaron / Unicorn Frappe Macaron</td>
                                 <td>Desserts</td>
                                 <td>&#8377;69 / &#8377;59</td>
                             </tr>
@@ -337,24 +329,24 @@
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td colspan="3">Yogurt Gelato Berry Acai Bowl: [TO REPLACE: Price] &bull; Open Daily 7:00 AM – 9:00 PM</td>
+                                <td colspan="3">Yogurt Gelato Berry Acai Bowl: [TO REPLACE: Price] &middot; Open 7:00 AM – 9:00 PM</td>
                             </tr>
                         </tfoot>
                     </table>
                 </div>
 
                 <div class="center-cta">
-                    <a href="tel:+917093622317" class="btn btn-primary">Call to Pre-Order</a>
-                    <a href="https://wa.me/917093622317" class="btn btn-secondary">Order on WhatsApp</a>
+                    <a href="tel:+917093622317" class="btn btn-primary">Call +91 7093622317</a>
+                    <a href="https://wa.me/917093622317" class="btn btn-secondary">WhatsApp Inquiry</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Sticky Bottom Mobile Quick CTA -->
+    <!-- Sticky Mobile CTA Bar -->
     <div class="sticky-cta-bar">
         <a href="tel:+917093622317" class="sticky-cta-link">Call: +91 7093622317</a>
-        <a href="https://wa.me/917093622317" class="sticky-cta-link sticky-cta-accent">WhatsApp Order</a>
+        <a href="https://wa.me/917093622317" class="sticky-cta-link sticky-cta-accent">WhatsApp</a>
     </div>
 
     <!-- Footer -->
@@ -362,26 +354,26 @@
         <div class="container footer-grid">
             <div>
                 <h2 class="footer-heading">Matcha House</h2>
-                <p class="readable-text">Ceremonial matcha, specialty coffee, and handcrafted desserts in Bangalore.</p>
+                <p class="readable-text">Matcha, coffee, iced teas, and desserts in Kalyan Nagar, Bangalore.</p>
             </div>
 
             <div>
-                <h2 class="footer-heading">Quick Links</h2>
+                <h2 class="footer-heading">Pages</h2>
                 <ul class="footer-list">
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="menu.html">Full Menu</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="menu.html">Menu</a></li>
                     <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="contact.html">Contact &amp; Hours</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
 
             <div>
-                <h2 class="footer-heading">Visit &amp; Contact</h2>
+                <h2 class="footer-heading">Contact &amp; Hours</h2>
                 <ul class="footer-list">
                     <li>Kammanahalli, Kalyan Nagar, Bangalore</li>
-                    <li>[TO REPLACE: Full Street Address &amp; Landmark]</li>
-                    <li>Hours: 7:00 AM – 9:00 PM (Daily)</li>
+                    <li>[TO REPLACE: Full Street Address]</li>
+                    <li>Hours: 7:00 AM – 9:00 PM Daily</li>
                     <li>Phone: <a href="tel:+917093622317">+91 7093622317</a></li>
                     <li>Email: <a href="mailto:patraprasad599@gmail.com">patraprasad599@gmail.com</a></li>
                     <li>Instagram: [TO REPLACE: @instagram_handle]</li>
@@ -389,7 +381,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Matcha House, Bangalore. All rights reserved.</p>
+            <p>&copy; 2026 Matcha House. All rights reserved.</p>
         </div>
     </footer>
 
