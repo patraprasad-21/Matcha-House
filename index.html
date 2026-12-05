@@ -4,188 +4,168 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matcha House | Matcha, Coffee &amp; Desserts</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="container navbar">
-            <a href="index.html" class="brand-group">
-                <span class="brand-badge">MH</span>
-                <span class="brand-title">Matcha House</span>
-            </a>
-
-            <nav class="nav-links" aria-label="Primary navigation">
-                <a href="index.html" class="nav-link active">Home</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="menu.html" class="nav-link">Menu</a>
-                <a href="gallery.html" class="nav-link">Gallery</a>
-                <a href="contact.html" class="nav-link">Contact</a>
+    <!-- Sticky navbar -->
+    <header class="navbar">
+        <div class="container navbarinner">
+            <a class="logo" href="index.html">Matcha House</a>
+            <button type="button" id="menubutton">Menu</button>
+            <nav class="navlinks" id="navlinks">
+                <a class="active" href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="menu.html">Menu</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
             </nav>
-
-            <a href="mailto:patraprasad599@gmail.com" class="header-email">patraprasad599@gmail.com</a>
         </div>
     </header>
 
     <main>
-        <!-- Hero Block -->
-        <section class="hero-section">
-            <div class="container hero-layout">
-                <div class="hero-text">
-                    <p class="eyebrow">Kammanahalli, Kalyan Nagar &middot; Matcha &middot; Coffee</p>
-                    <h1 class="hero-heading">We whisk matcha, and we like calm coffee moments.</h1>
-                    <p class="hero-sub">Matcha House serves freshly whisked matcha, espresso classics, iced teas, cookies, and desserts in Bangalore.</p>
-                    <div class="hero-cta-row">
-                        <a href="menu.html" class="btn btn-primary">Explore the menu &#8594;</a>
-                        <a href="contact.html" class="btn btn-secondary">Visit or contact &#8595;</a>
+        <!-- Hero section: headline, short line, call to action buttons -->
+        <section class="hero">
+            <div class="container herolayout">
+                <div class="herotext">
+                    <p class="eyebrow">Kammanahalli, Kalyan Nagar · Matcha · Coffee</p>
+                    <h1>We whisk matcha, and we like calm coffee moments.</h1>
+                    <p>Matcha House serves freshly whisked matcha, espresso classics, iced teas, cookies, and desserts in Bangalore.</p>
+                    <div class="buttonrow">
+                        <a class="button primarybutton" href="tel:+917093622317">Call Us</a>
+                        <a class="button secondarybutton" href="menu.html">Explore the Menu</a>
                     </div>
                 </div>
-
-                <div class="hero-photo-box">
-                    <img src="images/hero-cafe.png" alt="Ceremonial matcha bowl, iced latte, and espresso cup on a wooden table" width="560" height="420">
-                </div>
+                <img class="heroimage" src="images/hero-cafe.png" alt="Ceremonial matcha bowl, iced latte, and espresso cup on a wooden table">
             </div>
         </section>
 
-        <!-- At a Glance Strip -->
-        <section class="glance-section">
+        <!-- At a glance -->
+        <section class="section">
             <div class="container">
-                <h2 class="glance-heading">At a glance</h2>
-                <div class="glance-list">
-                    <div class="glance-item">
-                        <span class="glance-key">Neighborhood</span>
-                        <span class="glance-val">Kammanahalli, Kalyan Nagar</span>
+                <h2>At a glance</h2>
+                <div class="stats">
+                    <div class="statbox">
+                        <p class="statnumber">29</p>
+                        <p>Menu items</p>
                     </div>
-                    <div class="glance-item">
-                        <span class="glance-key">Hours</span>
-                        <span class="glance-val">7:00 AM &ndash; 9:00 PM Daily</span>
+                    <div class="statbox">
+                        <p class="statnumber">₹39</p>
+                        <p>Starting cookie price</p>
                     </div>
-                    <div class="glance-item">
-                        <span class="glance-key">Signature</span>
-                        <span class="glance-val">Matcha &#8377;279 &middot; Gelato Latte &#8377;149</span>
+                    <div class="statbox">
+                        <p class="statnumber">7 AM – 9 PM</p>
+                        <p>Open daily</p>
                     </div>
-                    <div class="glance-item">
-                        <span class="glance-key">Desserts</span>
-                        <span class="glance-val">Cookies from &#8377;39 &middot; Cakes &#8377;99</span>
-                    </div>
-                    <div class="glance-item">
-                        <span class="glance-key">Experience</span>
-                        <span class="glance-val">2 Years in Bangalore</span>
-                    </div>
-                </div>
-
-                <div class="metrics-row">
-                    <div class="metric-box">
-                        <p class="metric-num">29</p>
-                        <p class="metric-label">Menu items</p>
-                    </div>
-                    <div class="metric-box">
-                        <p class="metric-num">&#8377;39</p>
-                        <p class="metric-label">Starting cookie price</p>
-                    </div>
-                    <div class="metric-box">
-                        <p class="metric-num">7&ndash;9</p>
-                        <p class="metric-label">Daily open hours</p>
-                    </div>
-                    <div class="metric-box">
-                        <p class="metric-num">2 Yrs</p>
-                        <p class="metric-label">Serving Kalyan Nagar</p>
+                    <div class="statbox">
+                        <p class="statnumber">2 Years</p>
+                        <p>Serving Kalyan Nagar</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 01 · About -->
-        <section class="content-section">
+        <!-- About -->
+        <section class="section lightsection">
             <div class="container">
-                <p class="section-tag">01 &middot; About</p>
-                <h2 class="section-heading">Crafted for quiet mornings and everyday breaks.</h2>
-                <p class="section-lead">We keep the menu focused, transparent, and easy to enjoy whether you are stopping in for ceremonial matcha, an iced latte, or a warm cookie.</p>
-
-                <div class="three-cards">
-                    <article class="paper-card">
-                        <h3 class="card-heading">Matcha.</h3>
-                        <p class="card-copy">Ceremonial matcha whisked to order alongside chilled gelato matcha lattes and frappes.</p>
+                <p class="eyebrow">01 · About</p>
+                <h2>Crafted for quiet mornings and everyday breaks.</h2>
+                <p>We keep the menu focused, transparent, and easy to enjoy whether you are stopping in for ceremonial matcha, an iced latte, or a warm cookie.</p>
+                <div class="cards">
+                    <article class="card">
+                        <h3>Matcha.</h3>
+                        <p>Ceremonial matcha whisked to order alongside chilled gelato matcha lattes and frappes.</p>
                     </article>
-                    <article class="paper-card">
-                        <h3 class="card-heading">Coffee &amp; Tea.</h3>
-                        <p class="card-copy">Caffe latte, mocha, iced americano, cappuccino, and refreshing iced fruit teas.</p>
+                    <article class="card">
+                        <h3>Coffee &amp; Tea.</h3>
+                        <p>Caffe latte, mocha, iced americano, cappuccino, and refreshing iced fruit teas.</p>
                     </article>
-                    <article class="paper-card">
-                        <h3 class="card-heading">Bakes.</h3>
-                        <p class="card-copy">Chocolate chip cookies, coconut cookies, tiramisu, cheesecake, and lava cake.</p>
+                    <article class="card">
+                        <h3>Bakes.</h3>
+                        <p>Chocolate chip cookies, coconut cookies, tiramisu, cheesecake, and lava cake.</p>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- 02 · Popular Picks -->
-        <section class="content-section alt-surface">
+        <!-- Featured menu -->
+        <section class="section">
             <div class="container">
-                <p class="section-tag">02 &middot; Featured Menu</p>
-                <h2 class="section-heading">What people order first.</h2>
-
-                <div class="numbered-grid">
-                    <article class="paper-card">
-                        <p class="item-code">01</p>
-                        <h3 class="card-heading">Matcha</h3>
-                        <p class="card-copy">Whisked fresh for a smooth, vibrant finish. &middot; <strong>&#8377;279</strong></p>
+                <p class="eyebrow">02 · Featured Menu</p>
+                <h2>What people order first.</h2>
+                <div class="cards">
+                    <article class="card">
+                        <p class="number">01</p>
+                        <h3>Matcha</h3>
+                        <p>Whisked fresh for a smooth, vibrant finish.</p>
+                        <p class="price">₹279</p>
                     </article>
-
-                    <article class="paper-card">
-                        <p class="item-code">02</p>
-                        <h3 class="card-heading">Gelato Matcha Latte</h3>
-                        <p class="card-copy">Chilled milk latte paired with smooth gelato. &middot; <strong>&#8377;149</strong></p>
+                    <article class="card">
+                        <p class="number">02</p>
+                        <h3>Gelato Matcha Latte</h3>
+                        <p>Chilled milk latte paired with smooth gelato.</p>
+                        <p class="price">₹149</p>
                     </article>
-
-                    <article class="paper-card">
-                        <p class="item-code">03</p>
-                        <h3 class="card-heading">Caffe Latte</h3>
-                        <p class="card-copy">Balanced espresso with silky steamed milk. &middot; <strong>&#8377;119</strong></p>
+                    <article class="card">
+                        <p class="number">03</p>
+                        <h3>Caffe Latte</h3>
+                        <p>Balanced espresso with silky steamed milk.</p>
+                        <p class="price">₹119</p>
                     </article>
-
-                    <article class="paper-card">
-                        <p class="item-code">04</p>
-                        <h3 class="card-heading">Chocolate Chip Cookie</h3>
-                        <p class="card-copy">Baked fresh with rich chocolate chips. &middot; <strong>&#8377;39</strong></p>
+                    <article class="card">
+                        <p class="number">04</p>
+                        <h3>Chocolate Chip Cookie</h3>
+                        <p>Baked fresh with rich chocolate chips.</p>
+                        <p class="price">₹39</p>
                     </article>
                 </div>
-
-                <div class="section-link-row">
-                    <a href="menu.html" class="btn btn-primary">See full menu &#8594;</a>
-                    <a href="gallery.html" class="btn btn-secondary">Open gallery &#8594;</a>
+                <div class="buttonrow">
+                    <a class="button secondarybutton" href="menu.html">See Full Menu</a>
+                    <a class="button secondarybutton" href="gallery.html">Open Gallery</a>
                 </div>
             </div>
         </section>
 
-        <!-- 03 · Contact -->
-        <section class="content-section">
+        <!-- Contact -->
+        <section class="section lightsection">
             <div class="container">
-                <p class="section-tag">03 &middot; Contact</p>
-                <h2 class="section-heading">Get in touch.</h2>
-                <p class="section-lead">Located in Kammanahalli, Kalyan Nagar, Bangalore. Open daily from 7:00 AM to 9:00 PM.</p>
-                <div class="hero-cta-row">
-                    <a href="tel:+917093622317" class="btn btn-primary">Call +91 7093622317 &#8599;</a>
-                    <a href="contact.html" class="btn btn-secondary">Contact page &amp; form &#8599;</a>
+                <p class="eyebrow">03 · Contact</p>
+                <h2>Get in touch.</h2>
+                <p>Located in Kammanahalli, Kalyan Nagar, Bangalore. Open daily from 7:00 AM to 9:00 PM.</p>
+                <div class="buttonrow">
+                    <a class="button primarybutton" href="tel:+917093622317">Call Us</a>
+                    <a class="button secondarybutton" href="contact.html">Send a Message</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <p>&copy; 2026 Matcha House</p>
-            <div class="footer-links">
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footerlayout">
+            <div>
+                <p class="footerbrand">Matcha House</p>
+                <p>Kammanahalli, Kalyan Nagar, Bangalore</p>
+                <p>Open daily, 7:00 AM to 9:00 PM</p>
+            </div>
+            <div>
+                <p>Call: <a href="tel:+917093622317">+91 7093622317</a></p>
+                <p>Email: <a href="mailto:patraprasad599@gmail.com">patraprasad599@gmail.com</a></p>
+                <p>Instagram: [TO REPLACE: Instagram link]</p>
+            </div>
+            <nav class="footerlinks">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="menu.html">Menu</a>
                 <a href="gallery.html">Gallery</a>
                 <a href="contact.html">Contact</a>
-            </div>
+            </nav>
         </div>
+        <p class="copyright">© 2026 Matcha House</p>
     </footer>
+
+    <!-- Call button that stays on screen -->
+    <a class="button primarybutton stickycall" href="tel:+917093622317">Call Us</a>
 
     <script src="script.js"></script>
 </body>

@@ -1,141 +1,146 @@
-document.addEventListener("DOMContentLoaded", function () {
-    // Menu category filter
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const menuCards = document.querySelectorAll(".menu-card");
-    const filterStatus = document.getElementById("filter-status");
+// script.js - behaviour for the Matcha House website
+// This one file is used on every page. Each part first checks
+// that its elements exist, so it only runs on the page that needs it.
 
-    if (filterButtons.length > 0 && menuCards.length > 0) {
-        for (let i = 0; i < filterButtons.length; i++) {
-            filterButtons[i].addEventListener("click", function (e) {
-                const category = e.currentTarget.getAttribute("data-category");
 
-                for (let j = 0; j < filterButtons.length; j++) {
-                    filterButtons[j].classList.remove("active");
-                }
-                e.currentTarget.classList.add("active");
+// ---------- Part 1: mobile menu button (all pages) ----------
+const menuButton = document.getElementById("menubutton");
+const navLinks = document.getElementById("navlinks");
 
-                let count = 0;
-                for (let k = 0; k < menuCards.length; k++) {
-                    const cardCat = menuCards[k].getAttribute("data-category");
-                    if (category === "all" || cardCat === category) {
-                        menuCards[k].classList.remove("hidden-item");
-                        count++;
-                    } else {
-                        menuCards[k].classList.add("hidden-item");
-                    }
-                }
+if (menuButton !== null) {
+    menuButton.addEventListener("click", function () {
+        // Show or hide the links
+        navLinks.classList.toggle("open");
 
-                if (filterStatus) {
-                    filterStatus.textContent = "Showing " + count + " menu items";
-                }
-            });
+        // Change the button text to match
+        if (navLinks.classList.contains("open")) {
+            menuButton.textContent = "Close";
+        } else {
+            menuButton.textContent = "Menu";
         }
-    }
+    });
+}
 
-    // Gallery switcher
-    const featuredImage = document.getElementById("featured-image");
-    const showcaseIndex = document.getElementById("showcase-index");
-    const showcaseTitle = document.getElementById("showcase-title");
-    const showcaseDesc = document.getElementById("showcase-desc");
-    const prevSlide = document.getElementById("prev-slide");
-    const nextSlide = document.getElementById("next-slide");
-    const galleryCards = document.querySelectorAll(".gallery-card");
 
+// ---------- Part 2: menu filter (menu.html) ----------
+const filterBar = document.getElementById("filterbar");
+
+if (filterBar !== null) {
+    const filterButtons = document.querySelectorAll(".filterbutton");
+    const menuCards = document.querySelectorAll(".menucard");
+    const menuCount = document.getElementById("menucount");
+
+    // One listener on the whole bar (event delegation)
+    filterBar.addEventListener("click", function (e) {
+        const category = e.target.getAttribute("data-category");
+
+        // Ignore clicks that are not on a filter button
+        if (category === null) {
+            return;
+        }
+
+        let visibleCount = 0;
+
+        // Show the cards that match, hide the others
+        for (const card of menuCards) {
+            if (category === "all" || card.getAttribute("data-category") === category) {
+                card.classList.remove("hidden");
+                visibleCount++;
+            } else {
+                card.classList.add("hidden");
+            }
+        }
+
+        // Highlight only the button that was clicked
+        for (const button of filterButtons) {
+            button.classList.remove("active");
+        }
+        e.target.classList.add("active");
+
+        menuCount.textContent = `Showing ${visibleCount} menu items.`;
+    });
+}
+
+
+// ---------- Part 3: gallery slider (gallery.html) ----------
+const featuredImage = document.getElementById("featuredimage");
+
+if (featuredImage !== null) {
+    // Information for each of the 5 scenes
     const slides = [
         {
-            src: "images/hero-cafe.png",
-            alt: "Matcha and Espresso Table",
-            code: "01 / 05",
+            image: "images/hero-cafe.png",
+            alt: "Ceremonial matcha bowl, iced latte, and espresso cup on a wooden table",
             title: "Matcha & Espresso Table",
-            desc: "Freshly whisked ceremonial matcha beside iced coffee and espresso."
+            text: "Freshly whisked ceremonial matcha beside iced coffee and espresso."
         },
         {
-            src: "images/about-cafe.png",
-            alt: "Kalyan Nagar Cafe Seating",
-            code: "02 / 05",
+            image: "images/about-cafe.png",
+            alt: "Study-friendly cafe interior with wooden tables and coffee bar",
             title: "Cafe Seating",
-            desc: "Calm wooden tables for studying, reading, and everyday meetups."
+            text: "Calm tables for studying and catch-ups."
         },
         {
-            src: "images/menu-drinks.png",
-            alt: "Iced Fruit Teas and Gelato Latte",
-            code: "03 / 05",
+            image: "images/menu-drinks.png",
+            alt: "Iced fruit teas and gelato matcha latte",
             title: "Iced Teas & Gelato",
-            desc: "Chilled fruit teas and gelato matcha latte served fresh."
+            text: "Chilled teas and gelato matcha latte."
         },
         {
-            src: "images/menu-desserts.png",
-            alt: "Cookies, Tiramisu and Cheesecake",
-            code: "04 / 05",
+            image: "images/menu-desserts.png",
+            alt: "Cookies, tiramisu and cheesecake",
             title: "Cookies & Cakes",
-            desc: "Warm cookies, tiramisu, cheesecake, and lava cake."
+            text: "Baked cookies, cheesecake, and tiramisu."
         },
         {
-            src: "images/menu-coffee.png",
-            alt: "Latte Art and Iced Americano",
-            code: "05 / 05",
+            image: "images/menu-coffee.png",
+            alt: "Latte art and iced americano",
             title: "Latte & Americano",
-            desc: "Espresso classics prepared to order."
+            text: "Espresso classics served hot or iced."
         }
     ];
 
-    let activeSlide = 0;
+    const featuredTitle = document.getElementById("featuredtitle");
+    const featuredText = document.getElementById("featuredtext");
+    const slideCounter = document.getElementById("slidecounter");
+    const previousButton = document.getElementById("previousbutton");
+    const nextButton = document.getElementById("nextbutton");
+    const thumbs = document.querySelectorAll(".thumb");
 
+    let currentIndex = 0;
+
+    // Shows one scene on the page
     function showSlide(index) {
-        if (!featuredImage || !showcaseTitle) {
-            return;
-        }
-        activeSlide = (index + slides.length) % slides.length;
-        const item = slides[activeSlide];
+        // % keeps the number between 0 and 4, so the slider loops around
+        currentIndex = index % slides.length;
+        const slide = slides[currentIndex];
 
-        featuredImage.setAttribute("src", item.src);
-        featuredImage.setAttribute("alt", item.alt);
-        if (showcaseIndex) {
-            showcaseIndex.textContent = item.code;
-        }
-        showcaseTitle.textContent = item.title;
-        if (showcaseDesc) {
-            showcaseDesc.textContent = item.desc;
-        }
+        featuredImage.setAttribute("src", slide.image);
+        featuredImage.setAttribute("alt", slide.alt);
+        featuredTitle.textContent = slide.title;
+        featuredText.textContent = slide.text;
+        slideCounter.textContent = `0${currentIndex + 1} / 0${slides.length}`;
 
-        for (let i = 0; i < galleryCards.length; i++) {
-            galleryCards[i].classList.remove("active-thumb");
+        // Highlight the matching small card
+        for (const thumb of thumbs) {
+            thumb.classList.remove("active");
         }
-        if (galleryCards[activeSlide]) {
-            galleryCards[activeSlide].classList.add("active-thumb");
-        }
+        thumbs[currentIndex].classList.add("active");
     }
 
-    if (featuredImage && galleryCards.length > 0) {
-        if (prevSlide) {
-            prevSlide.addEventListener("click", function () {
-                showSlide(activeSlide - 1);
-            });
-        }
-        if (nextSlide) {
-            nextSlide.addEventListener("click", function () {
-                showSlide(activeSlide + 1);
-            });
-        }
-        for (let i = 0; i < galleryCards.length; i++) {
-            galleryCards[i].addEventListener("click", function (e) {
-                const idx = parseInt(e.currentTarget.getAttribute("data-index"), 10);
-                showSlide(idx);
-            });
-        }
-    }
+    nextButton.addEventListener("click", function () {
+        showSlide(currentIndex + 1);
+    });
 
-    // Contact form feedback
-    const contactForm = document.getElementById("contact-form");
-    const formFeedback = document.getElementById("form-feedback");
+    previousButton.addEventListener("click", function () {
+        // Adding slides.length first avoids a negative number
+        showSlide(currentIndex + slides.length - 1);
+    });
 
-    if (contactForm && formFeedback) {
-        contactForm.addEventListener("submit", function () {
-            const nameInput = document.getElementById("customer-name");
-            const nameVal = nameInput ? nameInput.value.trim() : "";
-            if (nameVal.length >= 2) {
-                formFeedback.textContent = "Thanks, " + nameVal + ". Opening your email app with your note.";
-            }
+    // Clicking a small card jumps to that scene
+    for (const thumb of thumbs) {
+        thumb.addEventListener("click", function (e) {
+            showSlide(parseInt(e.currentTarget.getAttribute("data-index")));
         });
     }
-});
+}

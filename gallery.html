@@ -4,107 +4,106 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery | Matcha House</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="container navbar">
-            <a href="index.html" class="brand-group">
-                <span class="brand-badge">MH</span>
-                <span class="brand-title">Matcha House</span>
-            </a>
-
-            <nav class="nav-links" aria-label="Primary navigation">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="about.html" class="nav-link">About</a>
-                <a href="menu.html" class="nav-link">Menu</a>
-                <a href="gallery.html" class="nav-link active">Gallery</a>
-                <a href="contact.html" class="nav-link">Contact</a>
+    <!-- Sticky navbar -->
+    <header class="navbar">
+        <div class="container navbarinner">
+            <a class="logo" href="index.html">Matcha House</a>
+            <button type="button" id="menubutton">Menu</button>
+            <nav class="navlinks" id="navlinks">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="menu.html">Menu</a>
+                <a class="active" href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
             </nav>
-
-            <a href="mailto:patraprasad599@gmail.com" class="header-email">patraprasad599@gmail.com</a>
         </div>
     </header>
 
     <main>
-        <section class="hero-section">
+        <section class="pagehead">
             <div class="container">
-                <p class="section-tag">01 &middot; Gallery</p>
-                <h1 class="hero-heading">Inside Matcha House.</h1>
-                <p class="hero-sub">Select a card or use Previous and Next to inspect each scene.</p>
+                <p class="eyebrow">01 · Gallery</p>
+                <h1>Inside Matcha House.</h1>
+                <p>Select a card or use Previous and Next to look at each scene.</p>
             </div>
         </section>
 
-        <section class="content-section">
+        <section class="section">
             <div class="container">
-                <div class="gallery-stage" id="featured-showcase">
-                    <img src="images/hero-cafe.png" alt="Ceremonial matcha bowl, iced latte, and espresso cup" id="featured-image" width="680" height="440">
-                    <div class="stage-meta">
-                        <p class="item-code" id="showcase-index">01 / 05</p>
-                        <h2 class="card-heading" id="showcase-title">Matcha &amp; Espresso Table</h2>
-                        <p class="card-copy" id="showcase-desc">Freshly whisked ceremonial matcha beside iced coffee and espresso.</p>
-                        <div class="hero-cta-row">
-                            <button type="button" class="btn btn-secondary" id="prev-slide">Previous</button>
-                            <button type="button" class="btn btn-primary" id="next-slide">Next</button>
-                        </div>
+                <!-- Big picture. script.js changes these parts when you click -->
+                <div class="featured">
+                    <img class="featuredimage" id="featuredimage" src="images/hero-cafe.png" alt="Ceremonial matcha bowl, iced latte, and espresso cup on a wooden table">
+                    <h2 id="featuredtitle">Matcha &amp; Espresso Table</h2>
+                    <p id="featuredtext">Freshly whisked ceremonial matcha beside iced coffee and espresso.</p>
+                    <div class="slidecontrols">
+                        <button type="button" class="controlbutton" id="previousbutton">Previous</button>
+                        <p id="slidecounter">01 / 05</p>
+                        <button type="button" class="controlbutton" id="nextbutton">Next</button>
                     </div>
                 </div>
 
-                <div class="numbered-grid" id="gallery-grid">
-                    <article class="paper-card gallery-card active-thumb" data-index="0">
-                        <img src="images/hero-cafe.png" alt="Matcha and Espresso Table" width="320" height="220">
-                        <p class="item-code">01</p>
-                        <h2 class="card-heading">Matcha &amp; Espresso</h2>
-                        <p class="card-copy">Ceremonial matcha whisked to order.</p>
-                    </article>
+                <!-- Small cards -->
+                <div class="thumbs">
+                    <button type="button" class="thumb active" data-index="0">
+                        <img src="images/hero-cafe.png" alt="Matcha bowl, iced latte and espresso cup">
+                        <span class="thumbtitle">Matcha &amp; Espresso</span>
+                    </button>
+                    <button type="button" class="thumb" data-index="1">
+                        <img src="images/about-cafe.png" alt="Cafe seating with wooden tables">
+                        <span class="thumbtitle">Cafe Seating</span>
+                    </button>
+                    <button type="button" class="thumb" data-index="2">
+                        <img src="images/menu-drinks.png" alt="Iced fruit teas and gelato latte">
+                        <span class="thumbtitle">Iced Teas &amp; Gelato</span>
+                    </button>
+                    <button type="button" class="thumb" data-index="3">
+                        <img src="images/menu-desserts.png" alt="Cookies, tiramisu and cheesecake">
+                        <span class="thumbtitle">Cookies &amp; Cakes</span>
+                    </button>
+                    <button type="button" class="thumb" data-index="4">
+                        <img src="images/menu-coffee.png" alt="Latte art and iced americano">
+                        <span class="thumbtitle">Latte &amp; Americano</span>
+                    </button>
+                </div>
 
-                    <article class="paper-card gallery-card" data-index="1">
-                        <img src="images/about-cafe.png" alt="Kalyan Nagar Cafe Seating" width="320" height="220">
-                        <p class="item-code">02</p>
-                        <h2 class="card-heading">Cafe Seating</h2>
-                        <p class="card-copy">Calm tables for studying and catch-ups.</p>
-                    </article>
-
-                    <article class="paper-card gallery-card" data-index="2">
-                        <img src="images/menu-drinks.png" alt="Iced Fruit Teas and Gelato Latte" width="320" height="220">
-                        <p class="item-code">03</p>
-                        <h2 class="card-heading">Iced Teas &amp; Gelato</h2>
-                        <p class="card-copy">Chilled teas and gelato matcha latte.</p>
-                    </article>
-
-                    <article class="paper-card gallery-card" data-index="3">
-                        <img src="images/menu-desserts.png" alt="Cookies, Tiramisu and Cheesecake" width="320" height="220">
-                        <p class="item-code">04</p>
-                        <h2 class="card-heading">Cookies &amp; Cakes</h2>
-                        <p class="card-copy">Baked cookies, cheesecake, and tiramisu.</p>
-                    </article>
-
-                    <article class="paper-card gallery-card" data-index="4">
-                        <img src="images/menu-coffee.png" alt="Latte Art and Iced Americano" width="320" height="220">
-                        <p class="item-code">05</p>
-                        <h2 class="card-heading">Latte &amp; Americano</h2>
-                        <p class="card-copy">Espresso classics served hot or iced.</p>
-                    </article>
+                <div class="buttonrow">
+                    <a class="button secondarybutton" href="menu.html">See the Menu</a>
+                    <a class="button primarybutton" href="contact.html">Visit Us</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container footer-inner">
-            <p>&copy; 2026 Matcha House</p>
-            <div class="footer-links">
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footerlayout">
+            <div>
+                <p class="footerbrand">Matcha House</p>
+                <p>Kammanahalli, Kalyan Nagar, Bangalore</p>
+                <p>Open daily, 7:00 AM to 9:00 PM</p>
+            </div>
+            <div>
+                <p>Call: <a href="tel:+917093622317">+91 7093622317</a></p>
+                <p>Email: <a href="mailto:patraprasad599@gmail.com">patraprasad599@gmail.com</a></p>
+                <p>Instagram: [TO REPLACE: Instagram link]</p>
+            </div>
+            <nav class="footerlinks">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="menu.html">Menu</a>
                 <a href="gallery.html">Gallery</a>
                 <a href="contact.html">Contact</a>
-            </div>
+            </nav>
         </div>
+        <p class="copyright">© 2026 Matcha House</p>
     </footer>
+
+    <!-- Call button that stays on screen -->
+    <a class="button primarybutton stickycall" href="tel:+917093622317">Call Us</a>
 
     <script src="script.js"></script>
 </body>
