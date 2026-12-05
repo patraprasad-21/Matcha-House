@@ -49,59 +49,71 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Gallery viewer and thumbnail switcher
-    const featuredImage = document.getElementById("featured-image");
-    const featuredCaption = document.getElementById("featured-caption");
-    const imageStatus = document.getElementById("image-status");
+    // Gallery showcase switcher (HTML + CSS cards)
+    const showcaseIndex = document.getElementById("showcase-index");
+    const showcaseTitle = document.getElementById("showcase-title");
+    const showcaseDesc = document.getElementById("showcase-desc");
+    const showcaseTag = document.getElementById("showcase-tag");
     const prevSlideBtn = document.getElementById("prev-slide");
     const nextSlideBtn = document.getElementById("next-slide");
     const galleryCards = document.querySelectorAll(".gallery-card");
 
-    const galleryPhotos = [
+    const galleryItems = [
         {
-            src: "images/gallery-1.webp",
-            alt: "Matcha House ceremonial matcha drink",
-            caption: "01 / 06 — Ceremonial Matcha (images/gallery-1.webp)"
+            indexLabel: "01 / 06",
+            title: "Ceremonial Matcha",
+            desc: "Whisked fresh to order in a warm ceramic bowl with a rich, earthy finish.",
+            tag: "Signature Drink · ₹279"
         },
         {
-            src: "images/gallery-2.webp",
-            alt: "Matcha House caffe latte and cappuccino",
-            caption: "02 / 06 — Coffee & Lattes (images/gallery-2.webp)"
+            indexLabel: "02 / 06",
+            title: "Caffe Latte & Cappuccino",
+            desc: "Balanced espresso paired with steamed milk and velvety foam.",
+            tag: "Coffee Classics · ₹119 / ₹89"
         },
         {
-            src: "images/gallery-3.webp",
-            alt: "Matcha House cookies and desserts",
-            caption: "03 / 06 — Cookies & Desserts (images/gallery-3.webp)"
+            indexLabel: "03 / 06",
+            title: "Cookies & Desserts",
+            desc: "Chocolate chip cookies, tiramisu, cheesecake, and lava cake.",
+            tag: "Fresh Bakes · From ₹39"
         },
         {
-            src: "images/gallery-4.webp",
-            alt: "Matcha House iced fruit teas",
-            caption: "04 / 06 — Iced Teas (images/gallery-4.webp)"
+            indexLabel: "04 / 06",
+            title: "Apple Yuzu & Peach Iced Tea",
+            desc: "Chilled fruit and citrus teas made for warm Bangalore afternoons.",
+            tag: "Iced Teas · ₹149 / ₹99"
         },
         {
-            src: "images/gallery-5.webp",
-            alt: "Matcha House gelato latte and boba",
-            caption: "05 / 06 — Specialty Cold Drinks (images/gallery-5.webp)"
+            indexLabel: "05 / 06",
+            title: "Gelato Matcha & Boba Latte",
+            desc: "Creamy gelato matcha and brown sugar boba chilled over ice.",
+            tag: "Cold Specials · ₹149 / ₹129"
         },
         {
-            src: "images/gallery-6.webp",
-            alt: "Matcha House seating in Kalyan Nagar",
-            caption: "06 / 06 — Kalyan Nagar Space (images/gallery-6.webp)"
+            indexLabel: "06 / 06",
+            title: "Kammanahalli, Kalyan Nagar",
+            desc: "Calm tables suited for studying, reading, and everyday meetups.",
+            tag: "Open Daily · 7:00 AM – 9:00 PM"
         }
     ];
 
     let currentSlideIndex = 0;
 
-    function updateGalleryViewer(index) {
-        if (!featuredImage || !featuredCaption) {
+    function updateGalleryShowcase(index) {
+        if (!showcaseTitle || !showcaseDesc) {
             return;
         }
-        currentSlideIndex = (index + galleryPhotos.length) % galleryPhotos.length;
-        const currentPhoto = galleryPhotos[currentSlideIndex];
+        currentSlideIndex = (index + galleryItems.length) % galleryItems.length;
+        const currentItem = galleryItems[currentSlideIndex];
 
-        featuredImage.setAttribute("src", currentPhoto.src);
-        featuredImage.setAttribute("alt", currentPhoto.alt);
-        featuredCaption.textContent = currentPhoto.caption;
+        if (showcaseIndex) {
+            showcaseIndex.textContent = currentItem.indexLabel;
+        }
+        showcaseTitle.textContent = currentItem.title;
+        showcaseDesc.textContent = currentItem.desc;
+        if (showcaseTag) {
+            showcaseTag.textContent = currentItem.tag;
+        }
 
         for (let i = 0; i < galleryCards.length; i++) {
             galleryCards[i].classList.remove("active-thumb");
@@ -111,29 +123,23 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    if (featuredImage && galleryCards.length > 0) {
-        featuredImage.addEventListener("error", function () {
-            if (imageStatus) {
-                imageStatus.textContent = "Image file not found yet in images/. Upload your .webp files to the images/ folder on GitHub.";
-            }
-        });
-
+    if (showcaseTitle && galleryCards.length > 0) {
         if (prevSlideBtn) {
             prevSlideBtn.addEventListener("click", function () {
-                updateGalleryViewer(currentSlideIndex - 1);
+                updateGalleryShowcase(currentSlideIndex - 1);
             });
         }
 
         if (nextSlideBtn) {
             nextSlideBtn.addEventListener("click", function () {
-                updateGalleryViewer(currentSlideIndex + 1);
+                updateGalleryShowcase(currentSlideIndex + 1);
             });
         }
 
         for (let i = 0; i < galleryCards.length; i++) {
             galleryCards[i].addEventListener("click", function (e) {
                 const clickedIndex = parseInt(e.currentTarget.getAttribute("data-index"), 10);
-                updateGalleryViewer(clickedIndex);
+                updateGalleryShowcase(clickedIndex);
             });
         }
     }
