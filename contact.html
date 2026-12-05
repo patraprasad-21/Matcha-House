@@ -3,121 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | Matcha House Bangalore</title>
+    <title>Contact | Matcha House</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Sticky Editorial Navigation Bar -->
     <header class="site-header">
         <div class="container navbar">
-            <a href="index.html" class="brand-name">Matcha House</a>
-            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false">Menu</button>
-            <nav class="nav-links" id="nav-links">
+            <a href="index.html" class="brand-group">
+                <span class="brand-badge">MH</span>
+                <span class="brand-title">Matcha House</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary navigation">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="about.html" class="nav-link">About</a>
                 <a href="menu.html" class="nav-link">Menu</a>
                 <a href="gallery.html" class="nav-link">Gallery</a>
                 <a href="contact.html" class="nav-link active">Contact</a>
             </nav>
-            <a href="mailto:patraprasad599@gmail.com" class="header-contact">patraprasad599@gmail.com</a>
+
+            <a href="mailto:patraprasad599@gmail.com" class="header-email">patraprasad599@gmail.com</a>
         </div>
     </header>
 
     <main>
-        <!-- Page Header -->
         <section class="hero-section">
             <div class="container">
-                <p class="section-index">01 &middot; Contact</p>
-                <h1 class="page-title">Get in touch.</h1>
-                <p class="readable-text">Visit us in Kammanahalli, Kalyan Nagar, Bangalore or send a quick message below.</p>
+                <p class="section-tag">01 &middot; Contact</p>
+                <h1 class="hero-heading">Get in touch.</h1>
+                <p class="hero-sub">Visit us in Kammanahalli, Kalyan Nagar, Bangalore or send a note below.</p>
             </div>
         </section>
 
-        <!-- Details & Form -->
-        <section class="section-block">
-            <div class="container two-col-split">
-                <div class="card">
-                    <p class="card-num">01</p>
-                    <h2 class="section-title">Cafe details</h2>
-
-                    <div class="detail-group">
-                        <h3 class="card-title">Area</h3>
-                        <p class="readable-text">Kammanahalli, Kalyan Nagar, Bangalore</p>
-                        <p class="readable-text">[TO REPLACE: Full Street Address &amp; Pincode]</p>
-                    </div>
-
-                    <div class="detail-group">
-                        <h3 class="card-title">Hours</h3>
-                        <p class="readable-text">Monday – Sunday: 7:00 AM – 9:00 PM</p>
-                    </div>
-
-                    <div class="detail-group">
-                        <h3 class="card-title">Direct contact</h3>
-                        <p class="readable-text">Phone / WhatsApp: <a href="tel:+917093622317">+91 7093622317</a></p>
-                        <p class="readable-text">Email: <a href="mailto:patraprasad599@gmail.com">patraprasad599@gmail.com</a></p>
-                    </div>
-
-                    <div class="contact-buttons">
-                        <a href="https://maps.google.com/?q=Kammanahalli+Kalyan+Nagar+Bangalore" class="btn btn-primary">Open Map</a>
-                        <a href="https://wa.me/917093622317" class="btn btn-secondary">WhatsApp</a>
+        <section class="content-section">
+            <div class="container contact-grid">
+                <div class="paper-card">
+                    <p class="item-code">01</p>
+                    <h2 class="card-heading">Cafe Details</h2>
+                    <p class="card-copy"><strong>Area:</strong> Kammanahalli, Kalyan Nagar, Bangalore</p>
+                    <p class="card-copy"><strong>Address:</strong> [TO REPLACE: Full Street Address]</p>
+                    <p class="card-copy"><strong>Hours:</strong> 7:00 AM &ndash; 9:00 PM Daily</p>
+                    <p class="card-copy"><strong>Phone:</strong> <a href="tel:+917093622317">+91 7093622317</a></p>
+                    <p class="card-copy"><strong>Email:</strong> <a href="mailto:patraprasad599@gmail.com">patraprasad599@gmail.com</a></p>
+                    <div class="hero-cta-row">
+                        <a href="mailto:patraprasad599@gmail.com" class="btn btn-primary">Email Matcha House &#8599;</a>
+                        <a href="https://wa.me/917093622317" class="btn btn-secondary">WhatsApp &#8599;</a>
                     </div>
                 </div>
 
-                <div class="card">
-                    <p class="card-num">02</p>
-                    <h2 class="section-title">Send a message</h2>
-                    <p class="readable-text">Ask about seating, menu items, or daily hours.</p>
-
-                    <form action="mailto:patraprasad599@gmail.com" method="post" class="contact-form" id="contact-form">
-                        <div class="form-group">
+                <div class="paper-card">
+                    <p class="item-code">02</p>
+                    <h2 class="card-heading">Send a Message</h2>
+                    <form action="mailto:patraprasad599@gmail.com" method="post" id="contact-form" class="clean-form">
+                        <div class="field-box">
                             <label for="customer-name">Name</label>
                             <input type="text" id="customer-name" name="customer_name" required minlength="2" maxlength="60">
                         </div>
 
-                        <div class="form-group">
+                        <div class="field-box">
                             <label for="customer-email">Email</label>
                             <input type="email" id="customer-email" name="customer_email" required>
                         </div>
 
-                        <div class="form-group">
-                            <label for="customer-phone">Phone</label>
-                            <input type="text" id="customer-phone" name="customer_phone" required minlength="10" maxlength="15">
-                        </div>
-
-                        <div class="form-group">
-                            <span class="field-heading">Topic</span>
-                            <div class="radio-row">
-                                <label class="inline-option">
-                                    <input type="radio" name="inquiry_type" value="Cafe Visit" checked>
-                                    Cafe Visit
-                                </label>
-                                <label class="inline-option">
-                                    <input type="radio" name="inquiry_type" value="Menu Inquiry">
-                                    Menu Inquiry
-                                </label>
-                                <label class="inline-option">
-                                    <input type="radio" name="inquiry_type" value="Other">
-                                    Other
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
+                        <div class="field-box">
                             <label for="customer-message">Message</label>
-                            <input type="text" id="customer-message" name="customer_message" required minlength="5" maxlength="250">
+                            <input type="text" id="customer-message" name="customer_message" required minlength="4" maxlength="250">
                         </div>
 
-                        <div class="form-group">
-                            <label class="inline-option">
+                        <div class="field-box">
+                            <label class="check-row">
                                 <input type="checkbox" id="confirm-check" name="confirm_check" required>
-                                Confirm my details are correct
+                                Confirm details are accurate
                             </label>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">Send Message</button>
+                        <button type="submit" class="btn btn-primary">Send message &#8594;</button>
                         <p class="form-feedback" id="form-feedback"></p>
                     </form>
                 </div>
@@ -125,45 +88,16 @@
         </section>
     </main>
 
-    <!-- Sticky Mobile CTA Bar -->
-    <div class="sticky-cta-bar">
-        <a href="tel:+917093622317" class="sticky-cta-link">Call: +91 7093622317</a>
-        <a href="https://wa.me/917093622317" class="sticky-cta-link sticky-cta-accent">WhatsApp</a>
-    </div>
-
-    <!-- Footer -->
     <footer class="site-footer">
-        <div class="container footer-grid">
-            <div>
-                <h2 class="footer-heading">Matcha House</h2>
-                <p class="readable-text">Matcha, coffee, iced teas, and desserts in Kalyan Nagar, Bangalore.</p>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Matcha House</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="menu.html">Menu</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
             </div>
-
-            <div>
-                <h2 class="footer-heading">Pages</h2>
-                <ul class="footer-list">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="menu.html">Menu</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h2 class="footer-heading">Contact &amp; Hours</h2>
-                <ul class="footer-list">
-                    <li>Kammanahalli, Kalyan Nagar, Bangalore</li>
-                    <li>[TO REPLACE: Full Street Address]</li>
-                    <li>Hours: 7:00 AM – 9:00 PM Daily</li>
-                    <li>Phone: <a href="tel:+917093622317">+91 7093622317</a></li>
-                    <li>Email: <a href="mailto:patraprasad599@gmail.com">patraprasad599@gmail.com</a></li>
-                    <li>Instagram: [TO REPLACE: @instagram_handle]</li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Matcha House. All rights reserved.</p>
         </div>
     </footer>
 
