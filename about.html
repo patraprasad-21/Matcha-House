@@ -50,25 +50,28 @@
             </div>
         </section>
 
-        <!-- Visitor notes (real reviews still needed) -->
+        <!-- Visitor notes shown as a receipt. Real reviews still needed -->
         <section class="section">
             <div class="container">
                 <p class="eyebrow">03 · Visitor Notes</p>
                 <h2>What visitors say.</h2>
-                <div class="cards">
-                    <article class="card">
-                        <h3>Calm Study Spot</h3>
-                        <p>[TO REPLACE: Customer review about the seating and study vibe.]</p>
-                    </article>
-                    <article class="card">
-                        <h3>Fresh Drinks</h3>
-                        <p>[TO REPLACE: Customer review about matcha, coffee, or iced teas.]</p>
-                    </article>
-                    <article class="card">
-                        <h3>Sweet Treats</h3>
-                        <p>[TO REPLACE: Customer review about cookies, tiramisu, or cakes.]</p>
-                    </article>
+
+                <!-- script.js changes the bill number, topic and review when you press Next -->
+                <div class="receipt">
+                    <p class="receiptshop">Matcha House</p>
+                    <p>Kalyan Nagar, Bangalore</p>
+                    <p class="receiptline" id="receiptbill">Bill no. 001</p>
+                    <h3 id="receipttopic">Calm Study Spot</h3>
+                    <p id="receipttext">[TO REPLACE: Customer review about the seating and study vibe.]</p>
+                    <p class="receiptline">Thank you, visit again!</p>
                 </div>
+
+                <div class="slidecontrols receiptcontrols">
+                    <button type="button" class="controlbutton" id="receiptprevious">Previous</button>
+                    <p id="receiptcounter">1 / 3</p>
+                    <button type="button" class="controlbutton" id="receiptnext">Next</button>
+                </div>
+
                 <div class="buttonrow">
                     <a class="button secondarybutton" href="menu.html">See the Menu</a>
                     <a class="button primarybutton" href="contact.html">Visit Us</a>
