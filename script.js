@@ -1,9 +1,9 @@
 /* =========================================================
-   MATCHA HOUSE - INTERACTIVE SCRIPTS (MODULES 6 & 7)
+   MATCHA HOUSE - INTERACTIVITY (MODULES 6 & 7 ONLY)
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
-    // 1. Mobile Navigation Menu Toggle (All Pages)
+    // Mobile navigation toggle
     const menuToggle = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
 
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 2. Menu Page Category Filter (menu.html)
+    // Menu category filter
     const filterButtons = document.querySelectorAll(".filter-btn");
     const menuCards = document.querySelectorAll(".menu-card");
     const filterStatus = document.getElementById("filter-status");
@@ -26,13 +26,11 @@ document.addEventListener("DOMContentLoaded", function () {
             filterButtons[i].addEventListener("click", function (e) {
                 const selectedCategory = e.currentTarget.getAttribute("data-category");
 
-                // Update active button state
                 for (let j = 0; j < filterButtons.length; j++) {
                     filterButtons[j].classList.remove("active");
                 }
                 e.currentTarget.classList.add("active");
 
-                // Show matching cards and count visible items
                 let visibleCount = 0;
                 for (let k = 0; k < menuCards.length; k++) {
                     const cardCategory = menuCards[k].getAttribute("data-category");
@@ -51,9 +49,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // 3. Gallery Page Interactive Photo Switcher (gallery.html)
+    // Gallery viewer and thumbnail switcher
     const featuredImage = document.getElementById("featured-image");
     const featuredCaption = document.getElementById("featured-caption");
+    const imageStatus = document.getElementById("image-status");
     const prevSlideBtn = document.getElementById("prev-slide");
     const nextSlideBtn = document.getElementById("next-slide");
     const galleryCards = document.querySelectorAll(".gallery-card");
@@ -61,33 +60,33 @@ document.addEventListener("DOMContentLoaded", function () {
     const galleryPhotos = [
         {
             src: "images/gallery-1.webp",
-            alt: "Ceremonial Matcha prepared at Matcha House",
-            caption: "1 / 6 — Ceremonial Matcha whisked fresh to order"
+            alt: "Matcha House ceremonial matcha drink",
+            caption: "01 / 06 — Ceremonial Matcha (images/gallery-1.webp)"
         },
         {
             src: "images/gallery-2.webp",
-            alt: "Caffè Latte and Cappuccino served in ceramic cups",
-            caption: "2 / 6 — Freshly brewed Caffè Latte and Cappuccino"
+            alt: "Matcha House caffe latte and cappuccino",
+            caption: "02 / 06 — Coffee & Lattes (images/gallery-2.webp)"
         },
         {
             src: "images/gallery-3.webp",
-            alt: "Chocolate Chip Cookies, Tiramisu, and Cheesecake",
-            caption: "3 / 6 — House-baked cookies, Cheesecake, and Tiramisu"
+            alt: "Matcha House cookies and desserts",
+            caption: "03 / 06 — Cookies & Desserts (images/gallery-3.webp)"
         },
         {
             src: "images/gallery-4.webp",
-            alt: "Apple Yuzu Tea and Peach Iced Tea with ice",
-            caption: "4 / 6 — Refreshing Apple Yuzu Tea and Peach Iced Tea"
+            alt: "Matcha House iced fruit teas",
+            caption: "04 / 06 — Iced Teas (images/gallery-4.webp)"
         },
         {
             src: "images/gallery-5.webp",
-            alt: "Gelato Matcha Latte and Black Sugar Boba Latte",
-            caption: "5 / 6 — Gelato Matcha Latte and Black Sugar Boba Latte"
+            alt: "Matcha House gelato latte and boba",
+            caption: "05 / 06 — Specialty Cold Drinks (images/gallery-5.webp)"
         },
         {
             src: "images/gallery-6.webp",
-            alt: "Calm seating corner inside Matcha House Kalyan Nagar",
-            caption: "6 / 6 — Calm study-friendly seating in Kammanahalli, Kalyan Nagar"
+            alt: "Matcha House seating in Kalyan Nagar",
+            caption: "06 / 06 — Kalyan Nagar Space (images/gallery-6.webp)"
         }
     ];
 
@@ -113,6 +112,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (featuredImage && galleryCards.length > 0) {
+        featuredImage.addEventListener("error", function () {
+            if (imageStatus) {
+                imageStatus.textContent = "Image file not found yet in images/. Upload your .webp files to the images/ folder on GitHub.";
+            }
+        });
+
         if (prevSlideBtn) {
             prevSlideBtn.addEventListener("click", function () {
                 updateGalleryViewer(currentSlideIndex - 1);
@@ -133,7 +138,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // 4. Contact Form Validation Feedback (contact.html)
+    // Contact form confirmation message
     const contactForm = document.getElementById("contact-form");
     const formFeedback = document.getElementById("form-feedback");
 
@@ -143,7 +148,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const trimmedName = nameInput ? nameInput.value.trim() : "";
 
             if (trimmedName.length >= 2) {
-                formFeedback.textContent = "Thank you, " + trimmedName + "! Opening your email client to send the message.";
+                formFeedback.textContent = "Thanks, " + trimmedName + ". Opening your email app with your message.";
             }
         });
     }
