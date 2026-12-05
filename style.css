@@ -1,14 +1,14 @@
 /* =========================================================
-   MATCHA HOUSE - COLOR PALETTE & DESIGN SYSTEM
+   MATCHA HOUSE - EDITORIAL THEME (MODULES 4 & 5 ONLY)
    Primary Color (Deep Matcha Green):   #234234
-   Primary Hover (Dark Matcha):         #182E24
-   Accent Color (Warm Roasted Caramel): #B5734C
-   Neutral Page Background (Oat Cream): #F8F6F1
-   Tinted Section Background:           #EFECE4
-   Card Surface (Pure White):           #FFFFFF
-   Primary Dark Text (Espresso):        #1E2421
-   Muted Body Text:                     #4A5550
-   Subtle Border:                       #DCD6C8
+   Primary Hover (Dark Matcha):         #172C23
+   Accent Color (Warm Caramel):         #B5734C
+   Page Background (Warm Off-White):    #F7F5F0
+   Tinted Section Surface:              #EDEAE2
+   Card Surface (Crisp White):          #FFFFFF
+   Heading / Primary Text:              #1C2320
+   Secondary Text:                      #4E5853
+   Border Line:                         #DFDBD0
    ========================================================= */
 
 * {
@@ -21,16 +21,16 @@ body {
     font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.6;
-    color: #1E2421;
-    background-color: #F8F6F1;
-    padding-bottom: 56px;
+    color: #1C2320;
+    background-color: #F7F5F0;
+    padding-bottom: 54px;
 }
 
 img {
     max-width: 100%;
     height: auto;
     display: block;
-    border-radius: 10px;
+    border-radius: 8px;
 }
 
 a {
@@ -38,62 +38,65 @@ a {
     text-decoration: none;
 }
 
-/* Consistent Max-Width Layout Container */
 .container {
     width: 92%;
     max-width: 1100px;
     margin: 0 auto;
 }
 
-/* Typography Hierarchy (Title: 42px, Subheading: 24px, Body: 16px) */
+/* Editorial Typography Scale */
 .page-title {
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 34px;
-    line-height: 1.2;
-    color: #234234;
+    line-height: 1.18;
+    color: #1C2320;
     margin-bottom: 14px;
 }
 
 .section-title {
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 24px;
-    line-height: 1.3;
-    color: #234234;
+    line-height: 1.28;
+    color: #1C2320;
     margin-bottom: 10px;
 }
 
 .card-title {
-    font-size: 19px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1C2320;
+    margin-bottom: 8px;
+}
+
+.section-index,
+.card-num {
+    font-size: 13px;
     font-weight: 700;
     color: #234234;
     margin-bottom: 8px;
 }
 
-/* Keep line lengths around 40-60 characters for comfortable reading */
+.eyebrow-tag {
+    font-size: 13px;
+    font-weight: 700;
+    color: #B5734C;
+    margin-bottom: 10px;
+}
+
 .readable-text {
     font-size: 16px;
-    color: #4A5550;
+    color: #4E5853;
     max-width: 56ch;
     margin-bottom: 12px;
 }
 
-.eyebrow-tag {
-    font-size: 14px;
-    font-weight: 700;
-    color: #B5734C;
-    margin-bottom: 8px;
-}
-
-/* =========================================================
-   STICKY TOP NAVBAR
-   ========================================================= */
+/* Sticky Top Bar */
 .site-header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: #234234;
-    color: #FFFFFF;
-    border-bottom: 3px solid #B5734C;
+    background-color: #F7F5F0;
+    border-bottom: 1px solid #DFDBD0;
 }
 
 .navbar {
@@ -102,22 +105,34 @@ a {
     justify-content: space-between;
     align-items: center;
     padding: 14px 0;
+    gap: 12px;
 }
 
 .brand-name {
     font-family: "Playfair Display", Georgia, serif;
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: #234234;
+}
+
+.header-contact {
+    display: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4E5853;
+}
+
+.header-contact:hover {
+    color: #234234;
 }
 
 .menu-toggle {
-    background-color: #B5734C;
+    background-color: #234234;
     color: #FFFFFF;
     border: none;
     border-radius: 6px;
     padding: 8px 14px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -126,8 +141,8 @@ a {
     display: none;
     flex-direction: column;
     width: 100%;
-    padding-top: 12px;
-    gap: 8px;
+    padding-top: 8px;
+    gap: 6px;
 }
 
 .nav-links.open {
@@ -136,52 +151,52 @@ a {
 
 .nav-link {
     display: block;
-    padding: 10px 14px;
+    padding: 8px 12px;
     border-radius: 6px;
+    font-size: 15px;
     font-weight: 600;
-    color: #F8F6F1;
+    color: #4E5853;
 }
 
-.nav-link:hover,
+.nav-link:hover {
+    background-color: #EDEAE2;
+    color: #1C2320;
+}
+
 .nav-link.active {
-    background-color: #B5734C;
+    background-color: #234234;
     color: #FFFFFF;
 }
 
-/* =========================================================
-   BUTTONS & CALLS TO ACTION
-   ========================================================= */
+/* Buttons */
 .btn {
     display: inline-block;
-    padding: 12px 22px;
+    padding: 11px 20px;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     text-align: center;
     cursor: pointer;
-    border: 2px solid transparent;
+    border: 1px solid #234234;
 }
 
 .btn-primary {
     background-color: #234234;
     color: #FFFFFF;
-    border-color: #234234;
 }
 
 .btn-primary:hover {
-    background-color: #182E24;
-    border-color: #182E24;
+    background-color: #172C23;
 }
 
 .btn-secondary {
-    background-color: #B5734C;
-    color: #FFFFFF;
-    border-color: #B5734C;
+    background-color: #FFFFFF;
+    color: #234234;
+    border-color: #DFDBD0;
 }
 
 .btn-secondary:hover {
-    background-color: #965B38;
-    border-color: #965B38;
+    border-color: #234234;
 }
 
 .hero-actions,
@@ -194,7 +209,7 @@ a {
 }
 
 .center-cta {
-    margin-top: 28px;
+    margin-top: 26px;
     text-align: center;
     display: flex;
     flex-wrap: wrap;
@@ -202,83 +217,74 @@ a {
     gap: 12px;
 }
 
-/* =========================================================
-   HERO & PAGE BANNERS
-   ========================================================= */
+/* Sections & Cards */
 .hero-section {
     padding: 40px 0;
-    background-color: #EFECE4;
-    border-bottom: 1px solid #DCD6C8;
+    border-bottom: 1px solid #DFDBD0;
 }
 
-.hero-grid {
+.hero-grid,
+.two-col-split {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
     align-items: center;
 }
 
-.hero-media img {
+.hero-media img,
+.media-frame img {
     width: 100%;
-    background-color: #DCD6C8;
-    border: 2px solid #DCD6C8;
+    background-color: #EDEAE2;
+    border: 1px solid #DFDBD0;
 }
 
-.page-banner {
-    padding: 36px 0;
-    background-color: #EFECE4;
-    border-bottom: 1px solid #DCD6C8;
-}
-
-/* =========================================================
-   SECTIONS, GRIDS & CARDS
-   ========================================================= */
 .section-block {
     padding: 44px 0;
 }
 
 .section-tinted {
-    background-color: #EFECE4;
-}
-
-.section-heading {
-    margin-bottom: 24px;
+    background-color: #EDEAE2;
+    border-top: 1px solid #DFDBD0;
+    border-bottom: 1px solid #DFDBD0;
 }
 
 .three-col-grid,
-.four-col-grid,
-.two-col-split {
+.four-col-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 18px;
+    margin-top: 18px;
 }
 
-.card {
+.card,
+.stat-card {
     background-color: #FFFFFF;
-    padding: 22px;
-    border-radius: 12px;
-    border: 1px solid #DCD6C8;
-    box-shadow: 0 4px 12px rgb(35, 66, 52);
-    box-shadow: 0 4px 12px rgba(35, 66, 52, 0.08);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #DFDBD0;
+    box-shadow: 0 2px 8px rgb(28, 35, 32);
+    box-shadow: 0 2px 8px rgba(28, 35, 32, 0.04);
 }
 
 .card:hover {
     border-color: #234234;
 }
 
-.category-badge {
-    display: inline-block;
+.stat-label {
     font-size: 13px;
     font-weight: 700;
-    color: #234234;
-    background-color: #EFECE4;
-    padding: 4px 10px;
-    border-radius: 20px;
-    margin-bottom: 10px;
+    color: #4E5853;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1C2320;
 }
 
 .price-tag {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
     color: #B5734C;
     margin-top: 8px;
@@ -286,22 +292,20 @@ a {
 
 .callout-box {
     background-color: #FFFFFF;
-    border: 2px solid #234234;
+    border: 1px solid #DFDBD0;
     border-radius: 12px;
-    padding: 26px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
 }
 
-/* =========================================================
-   ABOUT PAGE EXTRAS
-   ========================================================= */
+/* About & Image Status */
 .info-note {
     margin-top: 16px;
-    padding: 16px;
-    background-color: #EFECE4;
-    border-left: 4px solid #234234;
+    padding: 14px 16px;
+    background-color: #EDEAE2;
+    border-left: 3px solid #234234;
     border-radius: 6px;
 }
 
@@ -311,23 +315,28 @@ a {
     margin-top: 8px;
 }
 
-/* =========================================================
-   MENU FILTER BAR & PRICE TABLE
-   ========================================================= */
+.image-note {
+    font-size: 14px;
+    font-weight: 600;
+    color: #234234;
+    margin-top: 8px;
+}
+
+/* Menu Filter & Table */
 .filter-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 12px;
 }
 
 .filter-btn {
-    padding: 10px 16px;
-    border: 2px solid #234234;
+    padding: 8px 14px;
+    border: 1px solid #DFDBD0;
     border-radius: 8px;
     background-color: #FFFFFF;
-    color: #234234;
-    font-size: 15px;
+    color: #1C2320;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -335,14 +344,14 @@ a {
 .filter-btn:hover,
 .filter-btn.active {
     background-color: #234234;
+    border-color: #234234;
     color: #FFFFFF;
 }
 
 .filter-status {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
-    color: #4A5550;
-    margin-bottom: 20px;
+    color: #4E5853;
 }
 
 .menu-card.hidden-item {
@@ -353,8 +362,9 @@ a {
     width: 100%;
     overflow-x: auto;
     background-color: #FFFFFF;
+    border: 1px solid #DFDBD0;
     border-radius: 10px;
-    border: 1px solid #DCD6C8;
+    margin-top: 16px;
 }
 
 .price-table {
@@ -365,8 +375,9 @@ a {
 
 .price-table th,
 .price-table td {
-    padding: 14px 16px;
-    border-bottom: 1px solid #DCD6C8;
+    padding: 12px 14px;
+    border-bottom: 1px solid #DFDBD0;
+    font-size: 15px;
 }
 
 .price-table thead th {
@@ -375,30 +386,28 @@ a {
 }
 
 .price-table tbody tr:nth-of-type(even) {
-    background-color: #F8F6F1;
+    background-color: #F7F5F0;
 }
 
 .price-table tfoot td {
+    background-color: #EDEAE2;
     font-weight: 600;
     color: #234234;
-    background-color: #EFECE4;
 }
 
-/* =========================================================
-   GALLERY VIEWER & THUMBNAILS
-   ========================================================= */
+/* Gallery */
 .gallery-viewer {
     background-color: #FFFFFF;
-    border: 1px solid #DCD6C8;
-    border-radius: 12px;
+    border: 1px solid #DFDBD0;
+    border-radius: 10px;
     padding: 18px;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
 }
 
 .gallery-viewer img {
     width: 100%;
-    max-height: 440px;
-    background-color: #DCD6C8;
+    max-height: 430px;
+    background-color: #EDEAE2;
 }
 
 .viewer-bar {
@@ -412,7 +421,7 @@ a {
 
 .viewer-caption {
     font-weight: 700;
-    color: #234234;
+    color: #1C2320;
 }
 
 .viewer-controls {
@@ -425,19 +434,17 @@ a {
 }
 
 .gallery-card img {
-    margin-bottom: 12px;
-    background-color: #DCD6C8;
+    margin: 8px 0 10px;
+    background-color: #EDEAE2;
 }
 
 .gallery-card.active-thumb {
-    border: 2px solid #B5734C;
+    border-color: #234234;
 }
 
-/* =========================================================
-   CONTACT DETAILS & FORM
-   ========================================================= */
+/* Contact Form */
 .detail-group {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 .detail-group a {
@@ -447,42 +454,44 @@ a {
 }
 
 .contact-form {
-    margin-top: 14px;
+    margin-top: 12px;
 }
 
 .form-group {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .form-group label,
 .field-heading {
     display: block;
-    font-weight: 600;
-    color: #1E2421;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1C2320;
     margin-bottom: 6px;
 }
 
 .form-group input[type="text"],
 .form-group input[type="email"] {
     width: 100%;
-    padding: 11px 12px;
-    font-size: 16px;
+    padding: 10px 12px;
+    font-size: 15px;
     font-family: inherit;
-    border: 1px solid #234234;
+    border: 1px solid #DFDBD0;
     border-radius: 8px;
-    background-color: #F8F6F1;
+    background-color: #F7F5F0;
 }
 
 .radio-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
 }
 
 .inline-option {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    font-size: 14px;
     font-weight: 500;
 }
 
@@ -492,9 +501,7 @@ a {
     color: #234234;
 }
 
-/* =========================================================
-   STICKY BOTTOM CTA & FOOTER
-   ========================================================= */
+/* Sticky Mobile Bar & Footer */
 .sticky-cta-bar {
     position: fixed;
     bottom: 0;
@@ -503,7 +510,6 @@ a {
     z-index: 90;
     display: flex;
     background-color: #234234;
-    border-top: 2px solid #B5734C;
 }
 
 .sticky-cta-link {
@@ -512,7 +518,7 @@ a {
     padding: 12px 8px;
     color: #FFFFFF;
     font-weight: 700;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .sticky-cta-accent {
@@ -520,27 +526,23 @@ a {
 }
 
 .site-footer {
-    background-color: #234234;
-    color: #F8F6F1;
-    padding-top: 40px;
+    background-color: #EDEAE2;
+    border-top: 1px solid #DFDBD0;
+    padding-top: 36px;
 }
 
 .footer-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 26px;
-    padding-bottom: 30px;
+    gap: 24px;
+    padding-bottom: 28px;
 }
 
 .footer-heading {
     font-family: "Playfair Display", Georgia, serif;
-    font-size: 20px;
-    color: #FFFFFF;
-    margin-bottom: 12px;
-}
-
-.site-footer .readable-text {
-    color: #E2DFD7;
+    font-size: 19px;
+    color: #1C2320;
+    margin-bottom: 10px;
 }
 
 .footer-list {
@@ -548,27 +550,25 @@ a {
 }
 
 .footer-list li {
-    margin-bottom: 8px;
-    font-size: 15px;
-    color: #E2DFD7;
+    margin-bottom: 7px;
+    font-size: 14px;
+    color: #4E5853;
 }
 
 .footer-list a:hover {
-    color: #B5734C;
+    color: #234234;
     text-decoration: underline;
 }
 
 .footer-bottom {
-    border-top: 1px solid #3B5E4E;
+    border-top: 1px solid #DFDBD0;
     text-align: center;
     padding: 16px;
-    font-size: 14px;
-    color: #E2DFD7;
+    font-size: 13px;
+    color: #4E5853;
 }
 
-/* =========================================================
-   MOBILE-FIRST RESPONSIVE BREAKPOINTS (768px & 1024px)
-   ========================================================= */
+/* Mobile-First Responsive Breakpoints */
 @media (min-width: 768px) {
     body {
         padding-bottom: 0;
@@ -582,6 +582,10 @@ a {
         font-size: 42px;
     }
 
+    .header-contact {
+        display: inline-block;
+    }
+
     .menu-toggle {
         display: none;
     }
@@ -591,7 +595,7 @@ a {
         flex-direction: row;
         width: auto;
         padding-top: 0;
-        gap: 6px;
+        gap: 4px;
     }
 
     .hero-grid,
