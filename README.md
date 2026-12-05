@@ -1,17 +1,17 @@
-MATCHA HOUSE - STATIC WEBSITE PROJECT
+MATCHA HOUSE - EDITORIAL CAFE WEBSITE
 =====================================
 
 FOLDER STRUCTURE:
 Matcha-House/
-├── index.html          (Home page)
-├── about.html          (About Us & Testimonials page)
+├── index.html          (Home page with 01-04 editorial sections)
+├── about.html          (About Us, Values & Testimonials)
 ├── menu.html           (Full Menu with Category Filter & Price Table)
-├── gallery.html        (Interactive Café Photo Gallery)
+├── gallery.html        (Interactive Cafe Photo Gallery)
 ├── contact.html        (Location, Hours & Contact Form)
-├── style.css           (External stylesheet for all pages)
-├── script.js           (External JavaScript for interactivity)
+├── style.css           (External stylesheet matching midterm editorial style)
+├── script.js           (External JavaScript for menu, gallery & form)
 ├── README.txt          (Project folder guide)
-└── images/             (Place your WebP/JPG photos here)
+└── images/             (Place your WebP photos here)
     ├── hero-cafe.webp
     ├── about-cafe.webp
     ├── gallery-1.webp
@@ -22,5 +22,5 @@ Matcha-House/
     └── gallery-6.webp
 
 NOTES:
-- Add your real café photos into the "images/" folder with the exact filenames listed above.
-- Search for "[TO REPLACE]" across the HTML files to insert any remaining real details (street address, Google Maps pin link, Instagram handle, owner story, customer reviews, and Yogurt Gelato Berry Acai Bowl price).
+- Upload your real cafe photos into "images/" with the exact filenames above so every photo loads.
+- Replace any "[TO REPLACE]" text in the HTML files once you add those real details.
