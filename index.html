@@ -94,11 +94,11 @@
             <div class="container">
                 <div class="gallerywrap reveal">
                     <div class="gpanels">
-                        <button type="button" class="gpanel gp1 active" aria-label="Matcha and espresso table"><span class="gcap">Matcha &amp; espresso</span></button>
-                        <button type="button" class="gpanel gp2" aria-label="Cafe seating"><span class="gcap">Cafe seating</span></button>
-                        <button type="button" class="gpanel gp3" aria-label="Iced teas and gelato"><span class="gcap">Iced teas &amp; gelato</span></button>
-                        <button type="button" class="gpanel gp4" aria-label="Cookies and cakes"><span class="gcap">Cookies &amp; cakes</span></button>
-                        <button type="button" class="gpanel gp5" aria-label="Latte and americano"><span class="gcap">Latte &amp; americano</span></button>
+                        <button type="button" class="gpanel gp1 active" aria-label="Matcha latte"><span class="gcap">Matcha &amp; espresso</span></button>
+                        <button type="button" class="gpanel gp2" aria-label="Frappés and specials"><span class="gcap">Frappés &amp; specials</span></button>
+                        <button type="button" class="gpanel gp3" aria-label="Iced teas and gelato"><span class="gcap">Iced teas</span></button>
+                        <button type="button" class="gpanel gp4" aria-label="Cookies and cakes"><span class="gcap">Desserts &amp; cookies</span></button>
+                        <button type="button" class="gpanel gp5" aria-label="Latte and americano"><span class="gcap">Lattes &amp; coffee</span></button>
                     </div>
                     <div class="gcard">
                         <h2>Moments brewed, captured and shared</h2>
@@ -190,6 +190,7 @@
                         <div class="menugrid" id="menugrid">
                             <!-- Matcha & Coffee -->
                             <article class="menucard" data-category="coffee">
+                                <div class="menuimg" style="background-image: var(--m-matcha)" role="img" aria-label="Matcha"></div>
                                 <p class="tag">Matcha &amp; Coffee</p>
                                 <h3>Matcha</h3>
                                 <p>Whisked fresh for a smooth, vibrant finish.</p>
@@ -197,6 +198,7 @@
                                 <button type="button" class="addbutton" data-name="Matcha" data-price="279">Add to order</button>
                             </article>
                             <article class="menucard" data-category="coffee">
+                                <div class="menuimg" style="background-image: var(--m-gelato-matcha-latte)" role="img" aria-label="Gelato Matcha Latte"></div>
                                 <p class="tag">Matcha &amp; Coffee</p>
                                 <h3>Gelato Matcha Latte</h3>
                                 <p>Chilled milk latte paired with smooth gelato.</p>
@@ -204,13 +206,15 @@
                                 <button type="button" class="addbutton" data-name="Gelato Matcha Latte" data-price="149">Add to order</button>
                             </article>
                             <article class="menucard" data-category="coffee">
+                                <div class="menuimg" style="background-image: var(--m-decaf-caffe-latte)" role="img" aria-label="Decaffeinated Caffè Latte"></div>
                                 <p class="tag">Matcha &amp; Coffee</p>
-                                <h3>Decaffeinated Caffe Latte</h3>
+                                <h3>Decaffeinated Caffè Latte</h3>
                                 <p>Decaf espresso with warm milk.</p>
                                 <p class="price">₹139</p>
-                                <button type="button" class="addbutton" data-name="Decaffeinated Caffe Latte" data-price="139">Add to order</button>
+                                <button type="button" class="addbutton" data-name="Decaffeinated Caffè Latte" data-price="139">Add to order</button>
                             </article>
                             <article class="menucard" data-category="coffee">
+                                <div class="menuimg" style="background-image: var(--m-mocha)" role="img" aria-label="Mocha"></div>
                                 <p class="tag">Matcha &amp; Coffee</p>
                                 <h3>Mocha</h3>
                                 <p>Espresso, chocolate, and steamed milk.</p>
@@ -218,13 +222,15 @@
                                 <button type="button" class="addbutton" data-name="Mocha" data-price="129">Add to order</button>
                             </article>
                             <article class="menucard" data-category="coffee">
+                                <div class="menuimg" style="background-image: var(--m-caffe-latte)" role="img" aria-label="Caffè Latte"></div>
                                 <p class="tag">Matcha &amp; Coffee</p>
-                                <h3>Caffe Latte</h3>
+                                <h3>Caffè Latte</h3>
                                 <p>Balanced espresso with silky steamed milk.</p>
                                 <p class="price">₹119</p>
-                                <button type="button" class="addbutton" data-name="Caffe Latte" data-price="119">Add to order</button>
+                                <button type="button" class="addbutton" data-name="Caffè Latte" data-price="119">Add to order</button>
                             </article>
                             <article class="menucard" data-category="coffee">
+                                <div class="menuimg" style="background-image: var(--m-iced-americano)" role="img" aria-label="Iced Americano"></div>
                                 <p class="tag">Matcha &amp; Coffee</p>
                                 <h3>Iced Americano</h3>
                                 <p>Espresso over chilled water and ice.</p>
@@ -232,6 +238,7 @@
                                 <button type="button" class="addbutton" data-name="Iced Americano" data-price="99">Add to order</button>
                             </article>
                             <article class="menucard" data-category="coffee">
+                                <div class="menuimg" style="background-image: var(--m-vanilla-latte)" role="img" aria-label="Vanilla Latte"></div>
                                 <p class="tag">Matcha &amp; Coffee</p>
                                 <h3>Vanilla Latte</h3>
                                 <p>Espresso and milk with vanilla.</p>
@@ -239,6 +246,7 @@
                                 <button type="button" class="addbutton" data-name="Vanilla Latte" data-price="99">Add to order</button>
                             </article>
                             <article class="menucard" data-category="coffee">
+                                <div class="menuimg" style="background-image: var(--m-cappuccino)" role="img" aria-label="Cappuccino"></div>
                                 <p class="tag">Matcha &amp; Coffee</p>
                                 <h3>Cappuccino</h3>
                                 <p>Espresso topped with milk foam.</p>
@@ -248,35 +256,40 @@
 
                             <!-- Frappes & Specials -->
                             <article class="menucard" data-category="frappes">
-                                <p class="tag">Frappes &amp; Specials</p>
-                                <h3>Matcha Frappe</h3>
+                                <div class="menuimg" style="background-image: var(--m-matcha-frappe)" role="img" aria-label="Matcha Frappé"></div>
+                                <p class="tag">Frappés &amp; Specials</p>
+                                <h3>Matcha Frappé</h3>
                                 <p>Blended, creamy matcha drink.</p>
                                 <p class="price">₹129</p>
-                                <button type="button" class="addbutton" data-name="Matcha Frappe" data-price="129">Add to order</button>
+                                <button type="button" class="addbutton" data-name="Matcha Frappé" data-price="129">Add to order</button>
                             </article>
                             <article class="menucard" data-category="frappes">
-                                <p class="tag">Frappes &amp; Specials</p>
+                                <div class="menuimg" style="background-image: var(--m-black-sugar-boba-latte)" role="img" aria-label="Black Sugar Boba Latte"></div>
+                                <p class="tag">Frappés &amp; Specials</p>
                                 <h3>Black Sugar Boba Latte</h3>
                                 <p>Brown sugar milk latte with boba pearls.</p>
                                 <p class="price">₹129</p>
                                 <button type="button" class="addbutton" data-name="Black Sugar Boba Latte" data-price="129">Add to order</button>
                             </article>
                             <article class="menucard" data-category="frappes">
-                                <p class="tag">Frappes &amp; Specials</p>
-                                <h3>Strawberry Cookie Frappe</h3>
+                                <div class="menuimg" style="background-image: var(--m-strawberry-cookie-frappe)" role="img" aria-label="Strawberry Cookie Frappé"></div>
+                                <p class="tag">Frappés &amp; Specials</p>
+                                <h3>Strawberry Cookie Frappé</h3>
                                 <p>Strawberry cream frappe with cookie crumbs.</p>
                                 <p class="price">₹119</p>
-                                <button type="button" class="addbutton" data-name="Strawberry Cookie Frappe" data-price="119">Add to order</button>
+                                <button type="button" class="addbutton" data-name="Strawberry Cookie Frappé" data-price="119">Add to order</button>
                             </article>
                             <article class="menucard" data-category="frappes">
-                                <p class="tag">Frappes &amp; Specials</p>
+                                <div class="menuimg" style="background-image: var(--m-blueberry-yogurt-smoothie)" role="img" aria-label="Blueberry Yogurt Smoothie"></div>
+                                <p class="tag">Frappés &amp; Specials</p>
                                 <h3>Blueberry Yogurt Smoothie</h3>
                                 <p>Yogurt smoothie blended with blueberries.</p>
                                 <p class="price">₹99</p>
                                 <button type="button" class="addbutton" data-name="Blueberry Yogurt Smoothie" data-price="99">Add to order</button>
                             </article>
                             <article class="menucard" data-category="frappes">
-                                <p class="tag">Frappes &amp; Specials</p>
+                                <div class="menuimg" style="background-image: var(--m-oreo-chocolate-latte)" role="img" aria-label="Oreo Chocolate Latte"></div>
+                                <p class="tag">Frappés &amp; Specials</p>
                                 <h3>Oreo Chocolate Latte</h3>
                                 <p>Chocolate milk latte with crushed Oreos.</p>
                                 <p class="price">₹99</p>
@@ -285,6 +298,7 @@
 
                             <!-- Iced & Specialty Teas -->
                             <article class="menucard" data-category="teas">
+                                <div class="menuimg" style="background-image: var(--m-apple-yuzu-tea)" role="img" aria-label="Apple Yuzu Tea"></div>
                                 <p class="tag">Iced &amp; Specialty Teas</p>
                                 <h3>Apple Yuzu Tea</h3>
                                 <p>Apple tea with yuzu citrus over ice.</p>
@@ -292,6 +306,7 @@
                                 <button type="button" class="addbutton" data-name="Apple Yuzu Tea" data-price="149">Add to order</button>
                             </article>
                             <article class="menucard" data-category="teas">
+                                <div class="menuimg" style="background-image: var(--m-iced-tea)" role="img" aria-label="Iced Tea"></div>
                                 <p class="tag">Iced &amp; Specialty Teas</p>
                                 <h3>Iced Tea</h3>
                                 <p>Chilled house tea over ice.</p>
@@ -299,6 +314,7 @@
                                 <button type="button" class="addbutton" data-name="Iced Tea" data-price="119">Add to order</button>
                             </article>
                             <article class="menucard" data-category="teas">
+                                <div class="menuimg" style="background-image: var(--m-honey-citrus-black-tea)" role="img" aria-label="Honey Citrus Black Tea"></div>
                                 <p class="tag">Iced &amp; Specialty Teas</p>
                                 <h3>Honey Citrus Black Tea</h3>
                                 <p>Black tea with honey and citrus.</p>
@@ -306,6 +322,7 @@
                                 <button type="button" class="addbutton" data-name="Honey Citrus Black Tea" data-price="119">Add to order</button>
                             </article>
                             <article class="menucard" data-category="teas">
+                                <div class="menuimg" style="background-image: var(--m-peach-iced-tea)" role="img" aria-label="Peach Iced Tea"></div>
                                 <p class="tag">Iced &amp; Specialty Teas</p>
                                 <h3>Peach Iced Tea</h3>
                                 <p>Black tea with peach flavor.</p>
@@ -313,6 +330,7 @@
                                 <button type="button" class="addbutton" data-name="Peach Iced Tea" data-price="99">Add to order</button>
                             </article>
                             <article class="menucard" data-category="teas">
+                                <div class="menuimg" style="background-image: var(--m-zero-iced-tea)" role="img" aria-label="Zero Iced Tea"></div>
                                 <p class="tag">Iced &amp; Specialty Teas</p>
                                 <h3>Zero Iced Tea</h3>
                                 <p>Zero-sugar iced tea, served chilled.</p>
@@ -322,6 +340,7 @@
 
                             <!-- Desserts & Cookies -->
                             <article class="menucard" data-category="desserts">
+                                <div class="menuimg" style="background-image: var(--m-cheesecake)" role="img" aria-label="Cheesecake"></div>
                                 <p class="tag">Desserts &amp; Cookies</p>
                                 <h3>Cheesecake</h3>
                                 <p>Baked cheesecake on a biscuit base.</p>
@@ -329,6 +348,7 @@
                                 <button type="button" class="addbutton" data-name="Cheesecake" data-price="99">Add to order</button>
                             </article>
                             <article class="menucard" data-category="desserts">
+                                <div class="menuimg" style="background-image: var(--m-tiramisu)" role="img" aria-label="Tiramisu"></div>
                                 <p class="tag">Desserts &amp; Cookies</p>
                                 <h3>Tiramisu</h3>
                                 <p>Coffee-soaked layers with cream topping.</p>
@@ -336,6 +356,7 @@
                                 <button type="button" class="addbutton" data-name="Tiramisu" data-price="99">Add to order</button>
                             </article>
                             <article class="menucard" data-category="desserts">
+                                <div class="menuimg" style="background-image: var(--m-chocolate-mousse-cake)" role="img" aria-label="Chocolate Mousse Cake"></div>
                                 <p class="tag">Desserts &amp; Cookies</p>
                                 <h3>Chocolate Mousse Cake</h3>
                                 <p>Chocolate mousse over soft cake.</p>
@@ -343,6 +364,7 @@
                                 <button type="button" class="addbutton" data-name="Chocolate Mousse Cake" data-price="99">Add to order</button>
                             </article>
                             <article class="menucard" data-category="desserts">
+                                <div class="menuimg" style="background-image: var(--m-choco-lava-cake)" role="img" aria-label="Choco Lava Cake"></div>
                                 <p class="tag">Desserts &amp; Cookies</p>
                                 <h3>Choco Lava Cake</h3>
                                 <p>Warm chocolate cake with a molten center.</p>
@@ -350,13 +372,15 @@
                                 <button type="button" class="addbutton" data-name="Choco Lava Cake" data-price="99">Add to order</button>
                             </article>
                             <article class="menucard" data-category="desserts">
+                                <div class="menuimg" style="background-image: var(--m-smore-cookie)" role="img" aria-label="Chocolate S'mores Cookie"></div>
                                 <p class="tag">Desserts &amp; Cookies</p>
-                                <h3>Chocolate S'more Cookie</h3>
+                                <h3>Chocolate S'mores Cookie</h3>
                                 <p>Chocolate cookie with toasted marshmallow.</p>
                                 <p class="price">₹89</p>
-                                <button type="button" class="addbutton" data-name="Chocolate S'more Cookie" data-price="89">Add to order</button>
+                                <button type="button" class="addbutton" data-name="Chocolate S'mores Cookie" data-price="89">Add to order</button>
                             </article>
                             <article class="menucard" data-category="desserts">
+                                <div class="menuimg" style="background-image: var(--m-jelly-croissant)" role="img" aria-label="Butter Salted Jelly Croissant"></div>
                                 <p class="tag">Desserts &amp; Cookies</p>
                                 <h3>Butter Salted Jelly Croissant</h3>
                                 <p>Butter croissant with sweet-salty jelly.</p>
@@ -364,6 +388,7 @@
                                 <button type="button" class="addbutton" data-name="Butter Salted Jelly Croissant" data-price="89">Add to order</button>
                             </article>
                             <article class="menucard" data-category="desserts">
+                                <div class="menuimg" style="background-image: var(--m-macaron)" role="img" aria-label="Macaron"></div>
                                 <p class="tag">Desserts &amp; Cookies</p>
                                 <h3>Macaron</h3>
                                 <p>Almond meringue shell with filling.</p>
@@ -371,13 +396,15 @@
                                 <button type="button" class="addbutton" data-name="Macaron" data-price="69">Add to order</button>
                             </article>
                             <article class="menucard" data-category="desserts">
+                                <div class="menuimg" style="background-image: var(--m-unicorn-frappe-macaron)" role="img" aria-label="Unicorn Frappé Macaron"></div>
                                 <p class="tag">Desserts &amp; Cookies</p>
-                                <h3>Unicorn Frappe Macaron</h3>
+                                <h3>Unicorn Frappé Macaron</h3>
                                 <p>Colorful macaron with sweet cream filling.</p>
                                 <p class="price">₹59</p>
-                                <button type="button" class="addbutton" data-name="Unicorn Frappe Macaron" data-price="59">Add to order</button>
+                                <button type="button" class="addbutton" data-name="Unicorn Frappé Macaron" data-price="59">Add to order</button>
                             </article>
                             <article class="menucard" data-category="desserts">
+                                <div class="menuimg" style="background-image: var(--m-chocolate-chip-cookie)" role="img" aria-label="Chocolate Chip Cookie"></div>
                                 <p class="tag">Desserts &amp; Cookies</p>
                                 <h3>Chocolate Chip Cookie</h3>
                                 <p>Baked fresh with rich chocolate chips.</p>
@@ -385,18 +412,20 @@
                                 <button type="button" class="addbutton" data-name="Chocolate Chip Cookie" data-price="39">Add to order</button>
                             </article>
                             <article class="menucard" data-category="desserts">
+                                <div class="menuimg" style="background-image: var(--m-coconut-cookies)" role="img" aria-label="Coconut Cookies"></div>
                                 <p class="tag">Desserts &amp; Cookies</p>
                                 <h3>Coconut Cookies</h3>
                                 <p>Roasted coconut cookies, baked daily.</p>
                                 <p class="price">₹39</p>
                                 <button type="button" class="addbutton" data-name="Coconut Cookies" data-price="39">Add to order</button>
                             </article>
-                            <!-- No price yet, so no add button for this item -->
-                            <article class="menucard" data-category="desserts">
+                                                        <article class="menucard" data-category="desserts">
+                                <div class="menuimg" style="background-image: var(--m-acai-bowl)" role="img" aria-label="Yogurt Gelato Berry Açai Bowl"></div>
                                 <p class="tag">Desserts &amp; Cookies</p>
-                                <h3>Yogurt Gelato Berry Acai Bowl</h3>
-                                <p>Yogurt gelato and acai bowl with berries.</p>
-                                <p class="price">[TO REPLACE: price]</p>
+                                <h3>Yogurt Gelato Berry Açai Bowl</h3>
+                                <p>Yogurt gelato and açai bowl with berries.</p>
+                                <p class="price">₹249</p>
+                                <button type="button" class="addbutton" data-name="Yogurt Gelato Berry Açai Bowl" data-price="249">Add to order</button>
                             </article>
                 
                         </div>

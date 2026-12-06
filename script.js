@@ -93,13 +93,18 @@ const drawerCount = document.getElementById("drawercount");
 
 let currentCategory = "all";
 
+// Lower-cases text and removes accents, so "acai" finds "Açai" and "caffe" finds "Caffè"
+function plain(text) {
+    return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
 // Shows only the cards that match the chosen category AND the search words
 function applyFilters() {
-    const searchText = searchBox.value.trim().toLowerCase();
+    const searchText = plain(searchBox.value.trim());
     let visibleCount = 0;
 
     for (const card of menuCards) {
-        const itemName = card.querySelector("h3").textContent.toLowerCase();
+        const itemName = plain(card.querySelector("h3").textContent);
         const categoryMatch = currentCategory === "all" || card.getAttribute("data-category") === currentCategory;
         // indexOf gives -1 when the search words are not found
         const searchMatch = itemName.indexOf(searchText) !== -1;
@@ -389,7 +394,7 @@ function detailsAreValid() {
 
     // A mobile number is exactly 10 digits
     const mobile = orderMobile.value.trim();
-    if (mobile.length !== 10 || isNaN(mobile)) {
+    if (/^[0-9]{10}$/.test(mobile) === false) {
         stepTwoError.textContent = "Please enter a 10 digit mobile number.";
         return false;
     }
@@ -401,7 +406,7 @@ function detailsAreValid() {
 
     // A PIN code is exactly 6 digits
     const pin = orderPin.value.trim();
-    if (pin.length !== 6 || isNaN(pin)) {
+    if (/^[0-9]{6}$/.test(pin) === false) {
         stepTwoError.textContent = "Please enter a 6 digit PIN code.";
         return false;
     }
@@ -422,6 +427,12 @@ whatsappButton.addEventListener("click", function () {
 
 copyButton.addEventListener("click", function () {
     if (detailsAreValid() === false) {
+        return;
+    }
+
+    // Some browsers have no clipboard (for example on plain http pages)
+    if (!navigator.clipboard) {
+        copyStatus.textContent = "Could not copy. Please use the WhatsApp button instead.";
         return;
     }
 
