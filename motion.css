@@ -306,16 +306,16 @@ main {
 }
 
 .cur {
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
+    width: 5px;
+    height: 5px;
+    margin: -2px 0 0 -2px;
     background-color: var(--accent);
 }
 
 .curring {
-    width: 38px;
-    height: 38px;
-    margin: -19px 0 0 -19px;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
     border: 1.5px solid var(--accent);
     transition: opacity 0.3s, width 0.25s, height 0.25s, margin 0.25s, background-color 0.25s;
 }
@@ -325,17 +325,17 @@ main {
 }
 
 .curring.big {
-    width: 68px;
-    height: 68px;
-    margin: -34px 0 0 -34px;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
     background-color: rgba(221, 185, 126, 0.18);
 }
 
 .spark {
     position: fixed;
     z-index: 199;
-    width: 7px;
-    height: 7px;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
     pointer-events: none;
     background-color: var(--accent);
@@ -569,3 +569,121 @@ main {
 
 .alsoorder { margin-top: 16px; text-align: center; font-size: 15px; }
 .alsoorder a { font-weight: 700; color: #8A5E2B; }
+
+
+/* ---------- Round 2: more motion ---------- */
+
+/* Arrow circles turn when you hover a button */
+.dot {
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.pill:hover .dot {
+    transform: rotate(-45deg) scale(1.12);
+}
+
+/* Hero letters react to the mouse once the intro is finished */
+.settled .hline .ch {
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), color 0.25s !important;
+    transition-delay: 0s !important;
+}
+
+.settled .hline .ch:hover {
+    color: #B98B4F;
+    transform: scale(1.12) rotate(-5deg);
+}
+
+/* Click ripple */
+.ripple {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+    animation: ripple 0.65s ease-out forwards;
+}
+
+@keyframes ripple {
+    to { transform: scale(18); opacity: 0; }
+}
+
+.filterbutton {
+    position: relative;
+    overflow: hidden;
+}
+
+.filterbutton.active {
+    animation: selectpop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes selectpop {
+    from { transform: scale(0.94); }
+}
+
+/* Second marquee band, runs the other way */
+.marquee.rev {
+    margin-top: 50px;
+    background-color: var(--cream);
+    transform: rotate(1deg);
+}
+
+.marquee.rev .marqueetrack {
+    animation: slideback 34s linear infinite;
+}
+
+@keyframes slideback {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    z-index: 400;
+    width: 10px;
+    height: 14px;
+    pointer-events: none;
+}
+
+/* Price tags wiggle on card hover */
+.menucard:hover .price {
+    animation: wiggle 0.5s ease-in-out;
+}
+
+@keyframes wiggle {
+    25% { transform: rotate(-4deg) scale(1.08); }
+    75% { transform: rotate(3deg) scale(1.08); }
+}
+
+/* Gallery captions and big cards float gently */
+.gcard h2 {
+    animation: floaty2 6s ease-in-out infinite;
+}
+
+@keyframes floaty2 {
+    50% { transform: translateY(-5px); }
+}
+
+/* Sticker glows */
+.sticker {
+    filter: drop-shadow(0 0 0 rgba(221, 185, 126, 0));
+    animation: spin 14s linear infinite, glowpulse 3s ease-in-out infinite;
+}
+
+@keyframes glowpulse {
+    50% { filter: drop-shadow(0 0 14px rgba(221, 185, 126, 0.85)); }
+}
+
+/* Open badge and hero card edge shimmer */
+.herocard {
+    background-image: linear-gradient(110deg, transparent 40%, rgba(255, 241, 214, 0.08) 50%, transparent 60%);
+    background-size: 250% 100%;
+    animation: shimmer 6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    from { background-position: 120% 0; }
+    to { background-position: -120% 0; }
+}

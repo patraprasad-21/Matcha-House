@@ -646,4 +646,79 @@
 
     pick("#receiptnext").addEventListener("click", printReceipt);
     pick("#receiptprevious").addEventListener("click", printReceipt);
+
+
+    // ---------- 14: more motion (round 2) ----------
+
+    // After the intro, hero letters can react to the mouse
+    setTimeout(function () {
+        root.classList.add("settled");
+    }, 4500);
+
+    // Ripple where you click a button
+    document.addEventListener("click", function (e) {
+        const target = e.target.closest(".pill, .addbutton, .filterbutton");
+        if (target === null) {
+            return;
+        }
+        const box = target.getBoundingClientRect();
+        const ripple = document.createElement("span");
+        ripple.className = "ripple";
+        ripple.style.left = `${e.clientX - box.left}px`;
+        ripple.style.top = `${e.clientY - box.top}px`;
+        target.append(ripple);
+        setTimeout(function () {
+            ripple.remove();
+        }, 700);
+    });
+
+    // Big blocks are revealed with a wipe
+    const wipeObserver = new IntersectionObserver(function (entries) {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                entry.target.animate([
+                    { clipPath: "inset(0 100% 0 0 round 28px)" },
+                    { clipPath: "inset(0 0 0 0 round 28px)" }
+                ], { duration: 1100, easing: "cubic-bezier(0.7, 0, 0.2, 1)" });
+                wipeObserver.unobserve(entry.target);
+            }
+        }
+    }, { threshold: 0.2 });
+
+    for (const block of pickAll(".aboutphoto, .gallerywrap, .contactpanel")) {
+        wipeObserver.observe(block);
+    }
+
+    // Confetti when an order is sent on WhatsApp
+    function confetti(x, y) {
+        const colours = ["#DDB97E", "#FFF1D6", "#A3B36B", "#B98B4F", "#D9566A"];
+        for (let i = 0; i < 46; i++) {
+            const piece = document.createElement("div");
+            piece.className = "confetti";
+            piece.style.left = `${x}px`;
+            piece.style.top = `${y}px`;
+            piece.style.backgroundColor = colours[i % colours.length];
+            document.body.append(piece);
+
+            const dx = (Math.random() - 0.5) * 520;
+            const up = 120 + Math.random() * 260;
+            const fall = piece.animate([
+                { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+                { transform: `translate(${dx * 0.6}px, ${-up}px) rotate(${Math.random() * 360}deg)`, opacity: 1, offset: 0.4 },
+                { transform: `translate(${dx}px, ${300 + Math.random() * 200}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+            ], { duration: 1500 + Math.random() * 700, easing: "ease-out" });
+            fall.onfinish = function () {
+                piece.remove();
+            };
+        }
+    }
+
+    pick("#whatsappbutton").addEventListener("click", function (e) {
+        // script.js shows an error message when the details are wrong, so only celebrate when there is none
+        setTimeout(function () {
+            if (pick("#steptwoerror").textContent === "") {
+                confetti(e.clientX, e.clientY);
+            }
+        }, 30);
+    });
 })();
