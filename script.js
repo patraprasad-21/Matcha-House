@@ -504,3 +504,15 @@ receiptNext.addEventListener("click", function () {
 receiptPrevious.addEventListener("click", function () {
     showReceipt(receiptIndex + receipts.length - 1);
 });
+
+
+// ---------- Part 8: signature picks carousel arrows ----------
+const pickRow = document.getElementById("pickrow");
+
+document.getElementById("picknext").addEventListener("click", function () {
+    pickRow.scrollBy({ left: 280, behavior: "smooth" });
+});
+
+document.getElementById("pickprev").addEventListener("click", function () {
+    pickRow.scrollBy({ left: -280, behavior: "smooth" });
+});
