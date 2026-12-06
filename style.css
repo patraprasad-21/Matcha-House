@@ -469,10 +469,12 @@ h3 {
     font-size: 16px;
 }
 
+/* Menu items sit in one vertical list, one row per item */
 .menugrid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 24px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 800px;
     margin-top: 20px;
 }
 
@@ -756,6 +758,39 @@ label {
 
     .footerlinks {
         flex-direction: row;
+    }
+}
+
+/* ---------- Menu rows (600px and up) ---------- */
+@media (min-width: 600px) {
+    /* Text on the left, price and button on the right */
+    .menucard {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 24px;
+        align-items: center;
+    }
+
+    .menucard > * {
+        grid-column: 1;
+    }
+
+    .menucard .price {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: end;
+        margin-top: 0;
+        text-align: right;
+    }
+
+    .menucard .addbutton {
+        grid-column: 2;
+        grid-row: 3;
+        align-self: start;
+    }
+
+    .menucard p {
+        max-width: none;
     }
 }
 
