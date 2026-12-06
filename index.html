@@ -11,28 +11,31 @@
     <!-- Sticky navbar -->
     <header class="navbar">
         <div class="container navbarinner">
-            <a class="logo" href="index.html">Matcha House</a>
-            <button type="button" id="menubutton">Menu</button>
+            <a class="logo" href="#home">Matcha House</a>
+            <div class="navbuttons">
+                <button type="button" class="cartbutton openorder">Your order (<span id="navcartcount">0</span>)</button>
+                <button type="button" id="menubutton">Menu</button>
+            </div>
             <nav class="navlinks" id="navlinks">
-                <a class="active" href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="menu.html">Menu</a>
-                <a href="gallery.html">Gallery</a>
-                <a href="contact.html">Contact</a>
+                <a class="active" href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- Hero section: headline, short line, call to action buttons -->
-        <section class="hero">
+        <!-- HOME: headline, short line, call to action buttons -->
+        <section class="hero" id="home">
             <div class="container herolayout">
                 <div class="herotext">
                     <p class="tagline">Kammanahalli, Kalyan Nagar · Matcha · Coffee</p>
                     <h1>We whisk <span class="highlight">matcha</span>, and we like calm coffee moments.</h1>
                     <p>Matcha House serves freshly whisked matcha, espresso classics, iced teas, cookies, and desserts in Bangalore.</p>
                     <div class="buttonrow">
-                        <a class="button primarybutton" href="menu.html">Order Today</a>
+                        <a class="button primarybutton" href="#menu">Order Today</a>
                         <a class="button secondarybutton" href="tel:+917093622317">Call Us</a>
                     </div>
                 </div>
@@ -65,12 +68,13 @@
             </div>
         </section>
 
-        <!-- About -->
-        <section class="section lightsection">
+        <!-- ABOUT -->
+        <section class="section lightsection" id="about">
             <div class="container">
                 <p class="eyebrow">01 · About</p>
-                <h2>Crafted for quiet mornings and everyday breaks.</h2>
-                <p>We keep the menu focused, transparent, and easy to enjoy whether you are stopping in for ceremonial matcha, an iced latte, or a warm cookie.</p>
+                <h2>Two years in Kammanahalli, Kalyan Nagar.</h2>
+                <p>Built around calm tables, honest menu prices, and drinks made to order every single day. We keep the menu focused and easy to enjoy, whether you stop in for ceremonial matcha, an iced latte, or a warm cookie.</p>
+
                 <div class="cards">
                     <article class="card">
                         <h3>Matcha.</h3>
@@ -85,84 +89,388 @@
                         <p>Chocolate chip cookies, coconut cookies, tiramisu, cheesecake, and lava cake.</p>
                     </article>
                 </div>
+
+                <img class="aboutimage" src="images/about-cafe.png" alt="Study-friendly cafe interior with wooden tables and coffee bar">
+
+                <div class="quote">
+                    <p class="quotetext">Good coffee and calm space turn ordinary hours into something worth remembering.</p>
+                    <p class="quoteby">Matcha House · Kalyan Nagar, Bangalore</p>
+                </div>
+
+                <!-- Visitor notes shown as a receipt. Real reviews still needed -->
+                <h2 class="receipttitle">What visitors say.</h2>
+                <div class="receipt">
+                    <p class="receiptshop">Matcha House</p>
+                    <p>Kalyan Nagar, Bangalore</p>
+                    <p class="receiptline" id="receiptbill">Bill no. 001</p>
+                    <h3 id="receipttopic">Calm Study Spot</h3>
+                    <p id="receipttext">[TO REPLACE: Customer review about the seating and study vibe.]</p>
+                    <p class="receiptline">Thank you, visit again!</p>
+                </div>
+                <div class="slidecontrols receiptcontrols">
+                    <button type="button" class="controlbutton" id="receiptprevious">Previous</button>
+                    <p id="receiptcounter">1 / 3</p>
+                    <button type="button" class="controlbutton" id="receiptnext">Next</button>
+                </div>
             </div>
         </section>
 
-        <!-- Featured menu -->
-        <section class="section">
+        <!-- MENU: vertical category list on the left, dishes on the right -->
+        <section class="section" id="menu">
             <div class="container">
-                <p class="eyebrow">02 · Featured Menu</p>
-                <h2>What people order first.</h2>
-                <div class="cards">
-                    <article class="card">
-                        <p class="number">01</p>
-                        <h3>Matcha</h3>
-                        <p>Whisked fresh for a smooth, vibrant finish.</p>
-                        <p class="price">₹279</p>
-                    </article>
-                    <article class="card">
-                        <p class="number">02</p>
-                        <h3>Gelato Matcha Latte</h3>
-                        <p>Chilled milk latte paired with smooth gelato.</p>
-                        <p class="price">₹149</p>
-                    </article>
-                    <article class="card">
-                        <p class="number">03</p>
-                        <h3>Caffe Latte</h3>
-                        <p>Balanced espresso with silky steamed milk.</p>
-                        <p class="price">₹119</p>
-                    </article>
-                    <article class="card">
-                        <p class="number">04</p>
-                        <h3>Chocolate Chip Cookie</h3>
-                        <p>Baked fresh with rich chocolate chips.</p>
-                        <p class="price">₹39</p>
-                    </article>
+                <p class="eyebrow">02 · Menu</p>
+                <h2>Order for delivery.</h2>
+                <p>Search by name or pick a category. Add dishes, then send your order on WhatsApp.</p>
+
+                <label for="menusearch">Search the menu</label>
+                <div class="searchrow">
+                    <input class="textfield" type="text" id="menusearch" name="menusearch" maxlength="40">
+                    <button type="button" class="button secondarybutton" id="clearsearch">Clear</button>
                 </div>
-                <div class="buttonrow">
-                    <a class="button secondarybutton" href="menu.html">See Full Menu</a>
-                    <a class="button secondarybutton" href="gallery.html">Open Gallery</a>
+
+                <div class="menulayout">
+                    <!-- Category list. script.js reads data-category -->
+                    <div class="categorylist" id="categorylist">
+                        <button type="button" class="filterbutton active" data-category="all">All Items</button>
+                        <button type="button" class="filterbutton" data-category="coffee">Matcha &amp; Coffee</button>
+                        <button type="button" class="filterbutton" data-category="frappes">Frappes &amp; Specials</button>
+                        <button type="button" class="filterbutton" data-category="teas">Iced &amp; Specialty Teas</button>
+                        <button type="button" class="filterbutton" data-category="desserts">Desserts &amp; Cookies</button>
+                    </div>
+
+                    <div class="menulist">
+                        <p id="menucount">Showing 29 menu items.</p>
+                        <div class="menugrid" id="menugrid">
+                        <!-- Matcha & Coffee -->
+                        <article class="card menucard" data-category="coffee">
+                            <p class="tag">Matcha &amp; Coffee</p>
+                            <h3>Matcha</h3>
+                            <p>Whisked fresh for a smooth, vibrant finish.</p>
+                            <p class="price">₹279</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Matcha" data-price="279">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="coffee">
+                            <p class="tag">Matcha &amp; Coffee</p>
+                            <h3>Gelato Matcha Latte</h3>
+                            <p>Chilled milk latte paired with smooth gelato.</p>
+                            <p class="price">₹149</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Gelato Matcha Latte" data-price="149">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="coffee">
+                            <p class="tag">Matcha &amp; Coffee</p>
+                            <h3>Decaffeinated Caffe Latte</h3>
+                            <p>Decaf espresso with warm milk.</p>
+                            <p class="price">₹139</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Decaffeinated Caffe Latte" data-price="139">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="coffee">
+                            <p class="tag">Matcha &amp; Coffee</p>
+                            <h3>Mocha</h3>
+                            <p>Espresso, chocolate, and steamed milk.</p>
+                            <p class="price">₹129</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Mocha" data-price="129">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="coffee">
+                            <p class="tag">Matcha &amp; Coffee</p>
+                            <h3>Caffe Latte</h3>
+                            <p>Balanced espresso with silky steamed milk.</p>
+                            <p class="price">₹119</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Caffe Latte" data-price="119">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="coffee">
+                            <p class="tag">Matcha &amp; Coffee</p>
+                            <h3>Iced Americano</h3>
+                            <p>Espresso over chilled water and ice.</p>
+                            <p class="price">₹99</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Iced Americano" data-price="99">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="coffee">
+                            <p class="tag">Matcha &amp; Coffee</p>
+                            <h3>Vanilla Latte</h3>
+                            <p>Espresso and milk with vanilla.</p>
+                            <p class="price">₹99</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Vanilla Latte" data-price="99">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="coffee">
+                            <p class="tag">Matcha &amp; Coffee</p>
+                            <h3>Cappuccino</h3>
+                            <p>Espresso topped with milk foam.</p>
+                            <p class="price">₹89</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Cappuccino" data-price="89">Add to order</button>
+                        </article>
+
+                        <!-- Frappes & Specials -->
+                        <article class="card menucard" data-category="frappes">
+                            <p class="tag">Frappes &amp; Specials</p>
+                            <h3>Matcha Frappe</h3>
+                            <p>Blended, creamy matcha drink.</p>
+                            <p class="price">₹129</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Matcha Frappe" data-price="129">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="frappes">
+                            <p class="tag">Frappes &amp; Specials</p>
+                            <h3>Black Sugar Boba Latte</h3>
+                            <p>Brown sugar milk latte with boba pearls.</p>
+                            <p class="price">₹129</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Black Sugar Boba Latte" data-price="129">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="frappes">
+                            <p class="tag">Frappes &amp; Specials</p>
+                            <h3>Strawberry Cookie Frappe</h3>
+                            <p>Strawberry cream frappe with cookie crumbs.</p>
+                            <p class="price">₹119</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Strawberry Cookie Frappe" data-price="119">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="frappes">
+                            <p class="tag">Frappes &amp; Specials</p>
+                            <h3>Blueberry Yogurt Smoothie</h3>
+                            <p>Yogurt smoothie blended with blueberries.</p>
+                            <p class="price">₹99</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Blueberry Yogurt Smoothie" data-price="99">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="frappes">
+                            <p class="tag">Frappes &amp; Specials</p>
+                            <h3>Oreo Chocolate Latte</h3>
+                            <p>Chocolate milk latte with crushed Oreos.</p>
+                            <p class="price">₹99</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Oreo Chocolate Latte" data-price="99">Add to order</button>
+                        </article>
+
+                        <!-- Iced & Specialty Teas -->
+                        <article class="card menucard" data-category="teas">
+                            <p class="tag">Iced &amp; Specialty Teas</p>
+                            <h3>Apple Yuzu Tea</h3>
+                            <p>Apple tea with yuzu citrus over ice.</p>
+                            <p class="price">₹149</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Apple Yuzu Tea" data-price="149">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="teas">
+                            <p class="tag">Iced &amp; Specialty Teas</p>
+                            <h3>Iced Tea</h3>
+                            <p>Chilled house tea over ice.</p>
+                            <p class="price">₹119</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Iced Tea" data-price="119">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="teas">
+                            <p class="tag">Iced &amp; Specialty Teas</p>
+                            <h3>Honey Citrus Black Tea</h3>
+                            <p>Black tea with honey and citrus.</p>
+                            <p class="price">₹119</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Honey Citrus Black Tea" data-price="119">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="teas">
+                            <p class="tag">Iced &amp; Specialty Teas</p>
+                            <h3>Peach Iced Tea</h3>
+                            <p>Black tea with peach flavor.</p>
+                            <p class="price">₹99</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Peach Iced Tea" data-price="99">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="teas">
+                            <p class="tag">Iced &amp; Specialty Teas</p>
+                            <h3>Zero Iced Tea</h3>
+                            <p>Zero-sugar iced tea, served chilled.</p>
+                            <p class="price">₹89</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Zero Iced Tea" data-price="89">Add to order</button>
+                        </article>
+
+                        <!-- Desserts & Cookies -->
+                        <article class="card menucard" data-category="desserts">
+                            <p class="tag">Desserts &amp; Cookies</p>
+                            <h3>Cheesecake</h3>
+                            <p>Baked cheesecake on a biscuit base.</p>
+                            <p class="price">₹99</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Cheesecake" data-price="99">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="desserts">
+                            <p class="tag">Desserts &amp; Cookies</p>
+                            <h3>Tiramisu</h3>
+                            <p>Coffee-soaked layers with cream topping.</p>
+                            <p class="price">₹99</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Tiramisu" data-price="99">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="desserts">
+                            <p class="tag">Desserts &amp; Cookies</p>
+                            <h3>Chocolate Mousse Cake</h3>
+                            <p>Chocolate mousse over soft cake.</p>
+                            <p class="price">₹99</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Chocolate Mousse Cake" data-price="99">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="desserts">
+                            <p class="tag">Desserts &amp; Cookies</p>
+                            <h3>Choco Lava Cake</h3>
+                            <p>Warm chocolate cake with a molten center.</p>
+                            <p class="price">₹99</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Choco Lava Cake" data-price="99">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="desserts">
+                            <p class="tag">Desserts &amp; Cookies</p>
+                            <h3>Chocolate S'more Cookie</h3>
+                            <p>Chocolate cookie with toasted marshmallow.</p>
+                            <p class="price">₹89</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Chocolate S'more Cookie" data-price="89">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="desserts">
+                            <p class="tag">Desserts &amp; Cookies</p>
+                            <h3>Butter Salted Jelly Croissant</h3>
+                            <p>Butter croissant with sweet-salty jelly.</p>
+                            <p class="price">₹89</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Butter Salted Jelly Croissant" data-price="89">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="desserts">
+                            <p class="tag">Desserts &amp; Cookies</p>
+                            <h3>Macaron</h3>
+                            <p>Almond meringue shell with filling.</p>
+                            <p class="price">₹69</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Macaron" data-price="69">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="desserts">
+                            <p class="tag">Desserts &amp; Cookies</p>
+                            <h3>Unicorn Frappe Macaron</h3>
+                            <p>Colorful macaron with sweet cream filling.</p>
+                            <p class="price">₹59</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Unicorn Frappe Macaron" data-price="59">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="desserts">
+                            <p class="tag">Desserts &amp; Cookies</p>
+                            <h3>Chocolate Chip Cookie</h3>
+                            <p>Baked fresh with rich chocolate chips.</p>
+                            <p class="price">₹39</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Chocolate Chip Cookie" data-price="39">Add to order</button>
+                        </article>
+                        <article class="card menucard" data-category="desserts">
+                            <p class="tag">Desserts &amp; Cookies</p>
+                            <h3>Coconut Cookies</h3>
+                            <p>Roasted coconut cookies, baked daily.</p>
+                            <p class="price">₹39</p>
+                            <button type="button" class="button primarybutton addbutton" data-name="Coconut Cookies" data-price="39">Add to order</button>
+                        </article>
+                        <!-- No price yet, so no add button for this item -->
+                        <article class="card menucard" data-category="desserts">
+                            <p class="tag">Desserts &amp; Cookies</p>
+                            <h3>Yogurt Gelato Berry Acai Bowl</h3>
+                            <p>Yogurt gelato and acai bowl with berries.</p>
+                            <p class="price">[TO REPLACE: price]</p>
+                        </article>
+                
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- How to order -->
-        <section class="section lightsection">
+        <!-- GALLERY -->
+        <section class="section lightsection" id="gallery">
             <div class="container">
-                <p class="eyebrow">03 · How to Order</p>
-                <h2>Three easy steps.</h2>
-                <div class="cards">
-                    <article class="card">
-                        <p class="number">Step 1</p>
-                        <h3>Pick your items</h3>
-                        <p>Search the menu or choose a category, then press Add to order.</p>
-                    </article>
-                    <article class="card">
-                        <p class="number">Step 2</p>
-                        <h3>Check your order</h3>
-                        <p>See your total and change the quantity of any item.</p>
-                    </article>
-                    <article class="card">
-                        <p class="number">Step 3</p>
-                        <h3>Send it on WhatsApp</h3>
-                        <p>Your order opens in a WhatsApp chat with Matcha House, ready to send.</p>
-                    </article>
+                <p class="eyebrow">03 · Gallery</p>
+                <h2>Inside Matcha House.</h2>
+                <p>Select a card or use Previous and Next to look at each scene.</p>
+
+                <!-- Big picture. script.js changes these parts when you click -->
+                <div class="featured">
+                    <img class="featuredimage" id="featuredimage" src="images/hero-cafe.png" alt="Ceremonial matcha bowl, iced latte, and espresso cup on a wooden table">
+                    <h3 id="featuredtitle">Matcha &amp; Espresso Table</h3>
+                    <p id="featuredtext">Freshly whisked ceremonial matcha beside iced coffee and espresso.</p>
+                    <div class="slidecontrols">
+                        <button type="button" class="controlbutton" id="previousbutton">Previous</button>
+                        <p id="slidecounter">01 / 05</p>
+                        <button type="button" class="controlbutton" id="nextbutton">Next</button>
+                    </div>
                 </div>
-                <div class="buttonrow">
-                    <a class="button primarybutton" href="menu.html">Order Today</a>
+
+                <!-- Small cards -->
+                <div class="thumbs">
+                    <button type="button" class="thumb active" data-index="0">
+                        <img src="images/hero-cafe.png" alt="Matcha bowl, iced latte and espresso cup">
+                        <span class="thumbtitle">Matcha &amp; Espresso</span>
+                    </button>
+                    <button type="button" class="thumb" data-index="1">
+                        <img src="images/about-cafe.png" alt="Cafe seating with wooden tables">
+                        <span class="thumbtitle">Cafe Seating</span>
+                    </button>
+                    <button type="button" class="thumb" data-index="2">
+                        <img src="images/menu-drinks.png" alt="Iced fruit teas and gelato latte">
+                        <span class="thumbtitle">Iced Teas &amp; Gelato</span>
+                    </button>
+                    <button type="button" class="thumb" data-index="3">
+                        <img src="images/menu-desserts.png" alt="Cookies, tiramisu and cheesecake">
+                        <span class="thumbtitle">Cookies &amp; Cakes</span>
+                    </button>
+                    <button type="button" class="thumb" data-index="4">
+                        <img src="images/menu-coffee.png" alt="Latte art and iced americano">
+                        <span class="thumbtitle">Latte &amp; Americano</span>
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- Contact -->
-        <section class="section">
+        <!-- CONTACT -->
+        <section class="section" id="contact">
             <div class="container">
                 <p class="eyebrow">04 · Contact</p>
                 <h2>Get in touch.</h2>
-                <p>Located in Kammanahalli, Kalyan Nagar, Bangalore. Open daily from 7:00 AM to 9:00 PM.</p>
-                <div class="buttonrow">
-                    <a class="button primarybutton" href="tel:+917093622317">Call Us</a>
-                    <a class="button secondarybutton" href="contact.html">Send a Message</a>
+                <p>Visit our cafe in Kammanahalli, Kalyan Nagar, or send us a message.</p>
+
+                <div class="contactgrid">
+                    <!-- Cafe details -->
+                    <div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Detail</th>
+                                    <th>Information</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Area</td>
+                                    <td>Kammanahalli, Kalyan Nagar, Bangalore</td>
+                                </tr>
+                                <tr>
+                                    <td>Address</td>
+                                    <td>[TO REPLACE: full street address]</td>
+                                </tr>
+                                <tr>
+                                    <td>Hours</td>
+                                    <td>7:00 AM – 9:00 PM, daily</td>
+                                </tr>
+                                <tr>
+                                    <td>Phone</td>
+                                    <td><a href="tel:+917093622317">+91 7093622317</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Email</td>
+                                    <td><a href="mailto:patraprasad599@gmail.com">patraprasad599@gmail.com</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="buttonrow">
+                            <a class="button primarybutton" href="tel:+917093622317">Call Us</a>
+                            <a class="button secondarybutton" href="https://wa.me/917093622317">Chat on WhatsApp</a>
+                            <a class="button secondarybutton" href="https://www.google.com/maps/search/Matcha+House+Kammanahalli+Kalyan+Nagar+Bangalore">View Map</a>
+                        </div>
+                    </div>
+
+                    <!-- Contact form. It opens the visitor's email app (mailto) -->
+                    <div class="formbox">
+                        <h3>Send a Message</h3>
+                        <form id="contact-form" action="mailto:patraprasad599@gmail.com" method="post" enctype="text/plain">
+                            <label for="name">Name</label>
+                            <input class="textfield" type="text" id="name" name="name" required minlength="2" maxlength="50">
+
+                            <label for="email">Email</label>
+                            <input class="textfield" type="email" id="email" name="email" required>
+
+                            <label for="message">Message</label>
+                            <textarea class="textfield" id="message" name="message" rows="4" required minlength="10" maxlength="500"></textarea>
+
+                            <p class="checkrow">
+                                <input type="checkbox" id="confirm" name="confirm" value="yes" required>
+                                <label for="confirm">Confirm details are accurate</label>
+                            </p>
+
+                            <button type="submit" class="button primarybutton">Send Message</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
@@ -182,18 +490,76 @@
                 <p>Instagram: [TO REPLACE: Instagram link]</p>
             </div>
             <nav class="footerlinks">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="menu.html">Menu</a>
-                <a href="gallery.html">Gallery</a>
-                <a href="contact.html">Contact</a>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
             </nav>
         </div>
         <p class="copyright">© 2026 Matcha House</p>
     </footer>
 
-    <!-- Call button that stays on screen -->
-    <a class="button primarybutton stickycall" href="tel:+917093622317">Call Us</a>
+    <!-- Bar at the bottom of the screen: Call and Order -->
+    <div class="bottombar">
+        <a class="button secondarybutton" href="tel:+917093622317">Call Us</a>
+        <button type="button" class="button primarybutton openorder" id="bottomordertext">Order · 0 · ₹0</button>
+    </div>
+
+    <!-- Order drawer: step 1 is the order, step 2 is the delivery details -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer">
+        <div class="drawerhead">
+            <h2>Your order (<span id="drawercount">0</span>)</h2>
+            <button type="button" class="quantitybutton" id="closedrawer">✕</button>
+        </div>
+        <div class="steps">
+            <span class="step active" id="steponelabel">1 Order</span>
+            <span class="step" id="steptwolabel">2 Delivery details</span>
+        </div>
+
+        <div class="drawerbody">
+            <!-- Step 1 -->
+            <div id="stepone">
+                <p id="emptymessage">Your order is empty. Add dishes from the menu.</p>
+                <ul id="orderlist"></ul>
+                <p class="ordertotal" id="ordertotal">Total: ₹0</p>
+                <p class="errortext" id="steponeerror"></p>
+                <button type="button" class="button primarybutton" id="continuebutton">Continue to delivery details →</button>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="steptwo" class="hidden">
+                <button type="button" class="backbutton" id="backbutton">← Back to order</button>
+
+                <label for="ordername">Full name</label>
+                <input class="textfield" type="text" id="ordername" name="ordername" maxlength="40">
+
+                <label for="ordermobile">Mobile number</label>
+                <input class="textfield" type="text" id="ordermobile" name="ordermobile" maxlength="10">
+
+                <label for="orderaddress">House / flat no. and building</label>
+                <input class="textfield" type="text" id="orderaddress" name="orderaddress" maxlength="80">
+
+                <label for="orderarea">Area / locality</label>
+                <input class="textfield" type="text" id="orderarea" name="orderarea" maxlength="60">
+
+                <label for="orderlandmark">Landmark (optional)</label>
+                <input class="textfield" type="text" id="orderlandmark" name="orderlandmark" maxlength="60">
+
+                <label for="orderpin">PIN code</label>
+                <input class="textfield" type="text" id="orderpin" name="orderpin" maxlength="6">
+
+                <label for="ordernote">Delivery instructions (optional)</label>
+                <input class="textfield" type="text" id="ordernote" name="ordernote" maxlength="100">
+
+                <p class="errortext" id="steptwoerror"></p>
+                <button type="button" class="button primarybutton" id="whatsappbutton">Send order on WhatsApp</button>
+                <button type="button" class="button secondarybutton" id="copybutton">Copy order text instead</button>
+                <p id="copystatus"></p>
+            </div>
+        </div>
+    </aside>
 
     <script src="script.js"></script>
 </body>
