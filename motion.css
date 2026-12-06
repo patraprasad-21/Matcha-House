@@ -566,3 +566,6 @@ main {
     30% { transform: scale(1.18) rotate(-3deg); }
     60% { transform: scale(0.96) rotate(2deg); }
 }
+
+.alsoorder { margin-top: 16px; text-align: center; font-size: 15px; }
+.alsoorder a { font-weight: 700; color: #8A5E2B; }
