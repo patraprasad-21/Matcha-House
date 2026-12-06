@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="motion.css">
 </head>
 <body>
     <!-- Loading screen -->
@@ -54,6 +55,12 @@
             </div>
         </section>
 
+
+        <!-- Scrolling band -->
+        <div class="marquee" id="marquee" aria-hidden="true">
+            <div class="marqueetrack"><span>Matcha</span><span><b>✦</b></span><span>Coffee</span><span><b>✦</b></span><span>Frappés</span><span><b>✦</b></span><span>Iced teas</span><span><b>✦</b></span><span>Desserts</span><span><b>✦</b></span><span>Cookies</span><span><b>✦</b></span><span>Açai bowls</span><span><b>✦</b></span><span>Matcha</span><span><b>✦</b></span><span>Coffee</span><span><b>✦</b></span><span>Frappés</span><span><b>✦</b></span><span>Iced teas</span><span><b>✦</b></span><span>Desserts</span><span><b>✦</b></span><span>Cookies</span><span><b>✦</b></span><span>Açai bowls</span><span><b>✦</b></span></div>
+        </div>
+
         <!-- ABOUT -->
         <section class="section" id="about">
             <div class="container">
@@ -65,7 +72,7 @@
                             <p class="smalltext">Built around calm tables, honest menu prices, and drinks made to order every single day. Stop in for ceremonial matcha, an iced latte, or a warm cookie.</p>
                         </div>
                         <div class="facts">
-                            <span class="fact">29 menu items</span>
+                            <span class="fact"><b data-count="29">29</b> menu items</span>
                             <span class="fact">Cookies from ₹39</span>
                             <span class="fact">7 AM – 9 PM</span>
                         </div>
@@ -148,9 +155,9 @@
                 <div class="receipt reveal">
                     <p class="receiptshop">Matcha House</p>
                     <p>Kalyan Nagar, Bangalore</p>
-                    <p class="receiptline" id="receiptbill">Bill no. 001</p>
+                    <p class="receiptline" id="receiptbill">Bill no. 001 (sample)</p>
                     <h3 id="receipttopic">Calm Study Spot</h3>
-                    <p id="receipttext">[TO REPLACE: Customer review about the seating and study vibe.]</p>
+                    <p id="receipttext">Quiet corner, steady Wi-Fi and a matcha latte that lasts the whole assignment. I came for an hour and stayed for three. - Sample guest</p>
                     <p class="receiptline">Thank you, visit again!</p>
                 </div>
             </div>
@@ -186,6 +193,7 @@
                     </div>
 
                     <div class="menulist">
+                        <p class="smalltext imgnote">Images are for illustration purposes only.</p>
                         <p id="menucount">Showing 29 menu items.</p>
                         <div class="menugrid" id="menugrid">
                             <!-- Matcha & Coffee -->
@@ -520,7 +528,7 @@
             </nav>
         </div>
         <div class="container">
-            <p class="copyright">© 2026 Matcha House</p>
+            <p class="copyright">© 2026 Matcha House. Images are for illustration purposes only.</p>
         </div>
     </footer>
 
@@ -583,5 +591,6 @@
     </aside>
 
     <script src="script.js"></script>
+    <script src="motion.js"></script>
 </body>
 </html>
