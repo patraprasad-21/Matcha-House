@@ -5,11 +5,11 @@
     COLOUR PALETTE (used with HEX values everywhere)
     Main colour    : matcha green      #4F7A2E  (headings, active links, buttons)
     Darker green   : #3E6224                      (hover)
-    Accent colour  : soft pink         #F28CA8  (call to action buttons)
-    Accent hover   : #E8728F
-    Highlight word : deep pink         #C2335F  (one word in the home headline)
-    Neutral bg     : pale pink         #FFF4F6  (page background)
-    Blush          : #FBE2E9                      (alternate sections)
+    Accent colour  : fresh lime         #B7DE7A  (call to action buttons)
+    Accent hover   : #A3CF5F
+    Highlight word : forest green      #2F7D3A  (one word in the home headline)
+    Neutral bg     : pale green-white  #F7FBF0  (page background)
+    Mint           : #E6F2D6                      (alternate sections)
     Paper          : #FFFFFF                      (cards, receipts, forms)
     Text + outline : deep green        #2F3A26  (text, card outlines, footer)
 
@@ -38,7 +38,7 @@ body {
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.6;
-    background-color: #FFF4F6;
+    background-color: #F7FBF0;
     color: #2F3A26;
 }
 
@@ -74,7 +74,7 @@ h3 {
 
 /* One coloured word inside the home headline */
 .highlight {
-    color: #C2335F;
+    color: #2F7D3A;
     font-style: italic;
 }
 
@@ -90,7 +90,7 @@ h3 {
 }
 
 .lightsection {
-    background-color: #FBE2E9;
+    background-color: #E6F2D6;
 }
 
 .eyebrow {
@@ -115,7 +115,7 @@ h3 {
     position: sticky;
     top: 0;
     z-index: 10;
-    background-color: #FFF4F6;
+    background-color: #F7FBF0;
     border-bottom: 2px solid #2F3A26;
 }
 
@@ -168,7 +168,7 @@ h3 {
 }
 
 .navlinks a:hover {
-    background-color: #FBE2E9;
+    background-color: #E6F2D6;
 }
 
 /* The page you are on is highlighted */
@@ -195,12 +195,12 @@ h3 {
 }
 
 .primarybutton {
-    background-color: #F28CA8;
+    background-color: #B7DE7A;
     color: #2F3A26;
 }
 
 .primarybutton:hover {
-    background-color: #E8728F;
+    background-color: #A3CF5F;
 }
 
 .secondarybutton {
@@ -229,7 +229,7 @@ h3 {
 
 /* ---------- Hero (home page) ---------- */
 .hero {
-    background-color: #FBE2E9;
+    background-color: #E6F2D6;
     padding: 40px 0;
     border-bottom: 2px solid #2F3A26;
 }
@@ -253,7 +253,7 @@ h3 {
 
 /* Heading block on the other pages */
 .pagehead {
-    background-color: #FBE2E9;
+    background-color: #E6F2D6;
     padding: 40px 0;
     border-bottom: 2px solid #2F3A26;
 }
@@ -302,13 +302,13 @@ h3 {
 }
 
 .card:hover {
-    background-color: #FFE8EE;
+    background-color: #F0F8E2;
     box-shadow: 8px 8px 0 #2F3A26;
 }
 
 .number {
     font-weight: 700;
-    color: #C2335F;
+    color: #2F7D3A;
 }
 
 .price {
@@ -333,7 +333,7 @@ h3 {
     padding: 20px 24px;
     background-color: #FFFFFF;
     border: 2px solid #2F3A26;
-    border-left: 8px solid #F28CA8;
+    border-left: 8px solid #B7DE7A;
     border-radius: 12px;
     box-shadow: 5px 5px 0 #2F3A26;
 }
@@ -434,7 +434,7 @@ h3 {
 }
 
 .filterbutton:hover {
-    background-color: #FBE2E9;
+    background-color: #E6F2D6;
 }
 
 .filterbutton.active {
@@ -478,7 +478,7 @@ h3 {
 
 .tag {
     font-weight: 700;
-    color: #C2335F;
+    color: #2F7D3A;
 }
 
 .addbutton {
@@ -503,7 +503,7 @@ h3 {
     align-items: center;
     gap: 8px;
     padding: 10px 0;
-    border-bottom: 2px dashed #E5B3C2;
+    border-bottom: 2px dashed #C5DBA8;
 }
 
 .linebuttons {
@@ -524,7 +524,7 @@ h3 {
 }
 
 .quantitybutton:hover {
-    background-color: #F28CA8;
+    background-color: #B7DE7A;
 }
 
 .ordertotal {
@@ -609,11 +609,11 @@ h3 {
 }
 
 .thumb:hover {
-    background-color: #FFE8EE;
+    background-color: #F0F8E2;
 }
 
 .thumb.active {
-    background-color: #F28CA8;
+    background-color: #B7DE7A;
 }
 
 /* ---------- Contact page ---------- */
@@ -633,7 +633,7 @@ table {
 th, td {
     padding: 12px;
     text-align: left;
-    border-bottom: 1px solid #E5B3C2;
+    border-bottom: 1px solid #C5DBA8;
 }
 
 thead th {
@@ -683,12 +683,12 @@ label {
 /* ---------- Footer ---------- */
 .footer {
     background-color: #2F3A26;
-    color: #FFF4F6;
+    color: #F7FBF0;
     padding: 32px 0 90px 0;
 }
 
 .footer a {
-    color: #FFF4F6;
+    color: #F7FBF0;
 }
 
 .footerlayout {
