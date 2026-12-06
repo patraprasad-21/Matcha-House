@@ -1,51 +1,80 @@
 // script.js - behaviour for the Matcha House one-page website
 
 
-// ---------- Part 1: navbar (mobile menu button and highlight) ----------
-const menuButton = document.getElementById("menubutton");
-const navLinks = document.getElementById("navlinks");
-const sectionIds = ["home", "about", "menu", "gallery", "contact"];
+// Tell the CSS that JavaScript is running (turns on the reveal animations)
+document.body.classList.add("js");
 
-menuButton.addEventListener("click", function () {
-    // Show or hide the links on phones
-    navLinks.classList.toggle("open");
 
-    if (navLinks.classList.contains("open")) {
-        menuButton.textContent = "Close";
-    } else {
-        menuButton.textContent = "Menu";
+// ---------- Part 1: loading screen ----------
+const loaderPercent = document.getElementById("loaderpercent");
+const loaderFill = document.getElementById("loaderfill");
+let percent = 0;
+
+function finishLoading() {
+    // The "loaded" class fades the loading screen away and starts the hero animation
+    document.body.classList.add("loaded");
+}
+
+const loaderTimer = setInterval(function () {
+    percent += 5 + Math.floor(Math.random() * 8);
+
+    if (percent >= 100) {
+        percent = 100;
+        clearInterval(loaderTimer);
+        setTimeout(finishLoading, 250);
     }
+
+    loaderPercent.textContent = `${percent}%`;
+    loaderFill.style.width = `${percent}%`;
+}, 70);
+
+
+// ---------- Part 2: full-screen menu ----------
+const navOverlay = document.getElementById("navoverlay");
+const openNavButton = document.getElementById("opennav");
+const closeNavButton = document.getElementById("closenav");
+
+openNavButton.addEventListener("click", function () {
+    navOverlay.classList.add("open");
 });
 
-// After tapping a link on a phone, close the menu again
-navLinks.addEventListener("click", function (e) {
+closeNavButton.addEventListener("click", function () {
+    navOverlay.classList.remove("open");
+});
+
+// Clicking any big link closes the menu (the page then scrolls to that section)
+navOverlay.addEventListener("click", function (e) {
     if (e.target.tagName === "A") {
-        navLinks.classList.remove("open");
-        menuButton.textContent = "Menu";
-    }
-});
-
-// Highlight the link of the section you are reading
-window.addEventListener("scroll", function () {
-    let currentId = "home";
-
-    for (const id of sectionIds) {
-        if (document.getElementById(id).getBoundingClientRect().top <= 120) {
-            currentId = id;
-        }
-    }
-
-    for (const link of navLinks.children) {
-        if (link.getAttribute("href") === `#${currentId}`) {
-            link.classList.add("active");
-        } else {
-            link.classList.remove("active");
-        }
+        navOverlay.classList.remove("open");
     }
 });
 
 
-// ---------- Part 2: menu (category list, search and order) ----------
+// ---------- Part 3: reveal sections as you scroll ----------
+const revealItems = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function (entries) {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        }
+    }, { threshold: 0.15 });
+
+    for (const item of revealItems) {
+        observer.observe(item);
+    }
+} else {
+    // Very old browsers: just show everything
+    for (const item of revealItems) {
+        item.classList.add("visible");
+    }
+}
+
+
+// ---------- Part 4: menu (category list, search and order) ----------
 const categoryList = document.getElementById("categorylist");
 const filterButtons = document.querySelectorAll(".filterbutton");
 const menuCards = document.querySelectorAll(".menucard");
@@ -59,8 +88,7 @@ const cart = [];
 const orderList = document.getElementById("orderlist");
 const orderTotal = document.getElementById("ordertotal");
 const emptyMessage = document.getElementById("emptymessage");
-const navCartCount = document.getElementById("navcartcount");
-const bottomOrderText = document.getElementById("bottomordertext");
+const floatOrderText = document.getElementById("floatordertext");
 const drawerCount = document.getElementById("drawercount");
 
 let currentCategory = "all";
@@ -159,9 +187,8 @@ function updateOrder() {
         orderList.append(line);
     }
 
-    navCartCount.textContent = totalItems;
     drawerCount.textContent = totalItems;
-    bottomOrderText.textContent = `Order · ${totalItems} · ₹${totalPrice}`;
+    floatOrderText.textContent = `Order · ${totalItems} · ₹${totalPrice}`;
     orderTotal.textContent = `Total: ₹${totalPrice}`;
 
     // Show the "order is empty" message only when the cart is empty
@@ -188,7 +215,7 @@ function changeQuantity(itemName, change) {
     updateOrder();
 }
 
-// Clicks on the "Add to order" buttons (event delegation on the list)
+// Clicks on the "Add" buttons (event delegation on the list)
 menuGrid.addEventListener("click", function (e) {
     const priceText = e.target.getAttribute("data-price");
 
@@ -243,7 +270,7 @@ orderList.addEventListener("click", function (e) {
 updateOrder();
 
 
-// ---------- Part 3: order drawer (2 steps) ----------
+// ---------- Part 5: order drawer (2 steps) ----------
 const drawer = document.getElementById("drawer");
 const overlay = document.getElementById("overlay");
 const closeDrawerButton = document.getElementById("closedrawer");
@@ -302,10 +329,11 @@ for (const button of openOrderButtons) {
 closeDrawerButton.addEventListener("click", closeDrawer);
 overlay.addEventListener("click", closeDrawer);
 
-// Pressing Escape also closes the drawer
+// Pressing Escape closes the drawer and the full-screen menu
 document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
         closeDrawer();
+        navOverlay.classList.remove("open");
     }
 });
 
@@ -405,7 +433,30 @@ copyButton.addEventListener("click", function () {
 });
 
 
-// ---------- Part 4: receipt reviews (About section) ----------
+// ---------- Part 6: gallery strip (the clicked or hovered panel grows) ----------
+const galleryPanels = document.querySelectorAll(".gpanel");
+
+function activatePanel(index) {
+    for (let i = 0; i < galleryPanels.length; i++) {
+        if (i === index) {
+            galleryPanels[i].classList.add("active");
+        } else {
+            galleryPanels[i].classList.remove("active");
+        }
+    }
+}
+
+for (let i = 0; i < galleryPanels.length; i++) {
+    galleryPanels[i].addEventListener("click", function () {
+        activatePanel(i);
+    });
+    galleryPanels[i].addEventListener("mouseover", function () {
+        activatePanel(i);
+    });
+}
+
+
+// ---------- Part 7: receipt reviews ----------
 // Real customer reviews still need to be added by the owner
 const receipts = [
     {
@@ -453,84 +504,3 @@ receiptNext.addEventListener("click", function () {
 receiptPrevious.addEventListener("click", function () {
     showReceipt(receiptIndex + receipts.length - 1);
 });
-
-
-// ---------- Part 5: gallery slider ----------
-// Information for each of the 5 scenes
-const slides = [
-    {
-        image: "images/hero-cafe.png",
-        alt: "Ceremonial matcha bowl, iced latte, and espresso cup on a wooden table",
-        title: "Matcha & Espresso Table",
-        text: "Freshly whisked ceremonial matcha beside iced coffee and espresso."
-    },
-    {
-        image: "images/about-cafe.png",
-        alt: "Study-friendly cafe interior with wooden tables and coffee bar",
-        title: "Cafe Seating",
-        text: "Calm tables for studying and catch-ups."
-    },
-    {
-        image: "images/menu-drinks.png",
-        alt: "Iced fruit teas and gelato matcha latte",
-        title: "Iced Teas & Gelato",
-        text: "Chilled teas and gelato matcha latte."
-    },
-    {
-        image: "images/menu-desserts.png",
-        alt: "Cookies, tiramisu and cheesecake",
-        title: "Cookies & Cakes",
-        text: "Baked cookies, cheesecake, and tiramisu."
-    },
-    {
-        image: "images/menu-coffee.png",
-        alt: "Latte art and iced americano",
-        title: "Latte & Americano",
-        text: "Espresso classics served hot or iced."
-    }
-];
-
-const featuredImage = document.getElementById("featuredimage");
-const featuredTitle = document.getElementById("featuredtitle");
-const featuredText = document.getElementById("featuredtext");
-const slideCounter = document.getElementById("slidecounter");
-const previousButton = document.getElementById("previousbutton");
-const nextButton = document.getElementById("nextbutton");
-const thumbs = document.querySelectorAll(".thumb");
-
-let currentIndex = 0;
-
-// Shows one scene on the page
-function showSlide(index) {
-    // % keeps the number between 0 and 4, so the slider loops around
-    currentIndex = index % slides.length;
-    const slide = slides[currentIndex];
-
-    featuredImage.setAttribute("src", slide.image);
-    featuredImage.setAttribute("alt", slide.alt);
-    featuredTitle.textContent = slide.title;
-    featuredText.textContent = slide.text;
-    slideCounter.textContent = `0${currentIndex + 1} / 0${slides.length}`;
-
-    // Highlight the matching small card
-    for (const thumb of thumbs) {
-        thumb.classList.remove("active");
-    }
-    thumbs[currentIndex].classList.add("active");
-}
-
-nextButton.addEventListener("click", function () {
-    showSlide(currentIndex + 1);
-});
-
-previousButton.addEventListener("click", function () {
-    // Adding slides.length first avoids a negative number
-    showSlide(currentIndex + slides.length - 1);
-});
-
-// Clicking a small card jumps to that scene
-for (const thumb of thumbs) {
-    thumb.addEventListener("click", function (e) {
-        showSlide(parseInt(e.currentTarget.getAttribute("data-index")));
-    });
-}
