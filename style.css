@@ -3,11 +3,11 @@
     One stylesheet for the whole one-page site.
 
     CHANGE THE COLOURS HERE. Everything below uses these variables.
-    --dark       deep forest green   page background, dark cards
-    --dark2      lighter forest      dark cards on dark background
-    --cream      warm cream          light sections, text on dark
-    --matcha     fresh matcha        buttons, highlights
-    --matchadeep deeper matcha       contact panel
+    --dark        dark espresso brown  page background, dark cards
+    --dark2       lighter brown        dark cards on dark background
+    --cream       warm cream           light sections, text on dark
+    --accent      soft tan             small highlights, round buttons
+    --accentdeep  deeper tan           contact panel
 
     FONTS (Google Fonts, loaded in index.html)
     --display : Anton           big headings
@@ -16,11 +16,11 @@
 */
 
 :root {
-    --dark: #1B2618;
-    --dark2: #263423;
-    --cream: #F6EFD9;
-    --matcha: #A9C86B;
-    --matchadeep: #8FAE55;
+    --dark: #231B14;
+    --dark2: #33271C;
+    --cream: #FFF1D6;
+    --accent: #DDB97E;
+    --accentdeep: #B98B4F;
     --display: "Anton", "Impact", "Arial Narrow", sans-serif;
     --label: "Bebas Neue", "Anton", "Arial Narrow", sans-serif;
     --body: "DM Sans", "Segoe UI", Arial, Helvetica, sans-serif;
@@ -91,7 +91,7 @@ h3 {
     font-size: 20px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--matcha);
+    color: var(--accent);
     margin-bottom: 12px;
 }
 
@@ -126,7 +126,7 @@ h3 {
 .loaderbar {
     width: 180px;
     height: 4px;
-    background-color: #D9CFAE;
+    background-color: #E2CFA6;
 }
 
 #loaderfill {
@@ -190,20 +190,20 @@ h3 {
     color: var(--cream);
 }
 
-.pillmatcha {
-    background-color: var(--matcha);
+.pilltan {
+    background-color: var(--accent);
     color: var(--dark);
 }
 
-.pillmatcha .dot {
+.pilltan .dot {
     background-color: var(--dark);
-    color: var(--matcha);
+    color: var(--accent);
 }
 
 .pilldark {
-    background-color: rgba(27, 38, 24, 0.78);
+    background-color: rgba(35, 27, 20, 0.78);
     color: var(--cream);
-    border: 1px solid rgba(246, 239, 217, 0.4);
+    border: 1px solid rgba(255, 241, 214, 0.4);
     backdrop-filter: blur(8px);
 }
 
@@ -279,7 +279,7 @@ h3 {
 }
 
 .navoverlay a.biglink:hover {
-    color: var(--matcha);
+    color: var(--accent);
     transform: translateX(12px);
 }
 
@@ -291,7 +291,7 @@ h3 {
 
 .navinfo {
     margin-top: 28px;
-    color: var(--matcha);
+    color: var(--accent);
 }
 
 /* ---------- Hero ---------- */
@@ -302,8 +302,8 @@ h3 {
     justify-content: flex-end;
     min-height: 100vh;
     padding: 120px 20px 90px 20px;
-    background-color: #131C10;
-    background-image: linear-gradient(180deg, rgba(10, 18, 8, 0.45), rgba(10, 18, 8, 0.8)), url("images/hero-cafe.png");
+    background-color: #17110C;
+    background-image: linear-gradient(180deg, rgba(18, 12, 8, 0.45), rgba(18, 12, 8, 0.8)), url("images/hero-cafe.png");
     background-size: cover;
     background-position: center;
     scroll-margin-top: 0;
@@ -336,9 +336,9 @@ h3 {
 .herocard {
     margin-top: 28px;
     padding: 20px;
-    border: 1px solid rgba(246, 239, 217, 0.35);
+    border: 1px solid rgba(255, 241, 214, 0.35);
     border-radius: 24px;
-    background-color: rgba(27, 38, 24, 0.72);
+    background-color: rgba(35, 27, 20, 0.72);
     backdrop-filter: blur(10px);
 }
 
@@ -393,7 +393,7 @@ h3 {
     justify-content: space-between;
     gap: 24px;
     padding: 28px;
-    border: 1px dashed rgba(246, 239, 217, 0.35);
+    border: 1px dashed rgba(255, 241, 214, 0.35);
     border-radius: 28px;
     background-color: var(--dark2);
 }
@@ -410,7 +410,7 @@ h3 {
 
 .fact {
     padding: 4px 16px;
-    border: 1px solid rgba(246, 239, 217, 0.4);
+    border: 1px solid rgba(255, 241, 214, 0.4);
     border-radius: 999px;
     font-family: var(--label);
     font-size: 19px;
@@ -422,7 +422,7 @@ h3 {
     margin-top: 30px;
     min-height: 340px;
     border-radius: 28px;
-    background-color: #3A4F33;
+    background-color: #4A3A2A;
     background-image: url("images/about-cafe.png");
     background-size: cover;
     background-position: center;
@@ -466,7 +466,7 @@ h3 {
     overflow: hidden;
     border: 0;
     border-radius: 24px;
-    background-color: #3A4F33;
+    background-color: #4A3A2A;
     background-size: cover;
     background-position: center;
     cursor: pointer;
@@ -477,7 +477,7 @@ h3 {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(transparent 55%, rgba(10, 18, 8, 0.75));
+    background-image: linear-gradient(transparent 55%, rgba(18, 12, 8, 0.75));
 }
 
 .gpanel.active {
@@ -510,22 +510,22 @@ h3 {
 
 .gp2 {
     background-image: url("images/about-cafe.png");
-    background-color: #4A5E3D;
+    background-color: #5A4632;
 }
 
 .gp3 {
     background-image: url("images/menu-drinks.png");
-    background-color: #55703F;
+    background-color: #6A5238;
 }
 
 .gp4 {
     background-image: url("images/menu-desserts.png");
-    background-color: #3F5535;
+    background-color: #3E3024;
 }
 
 .gp5 {
     background-image: url("images/menu-coffee.png");
-    background-color: #5F7A46;
+    background-color: #775C3F;
 }
 
 .gcard {
@@ -557,7 +557,7 @@ h3 {
     color: var(--dark);
     border-radius: 6px;
     font-family: "Courier New", Courier, monospace;
-    box-shadow: 8px 8px 0 var(--matcha);
+    box-shadow: 8px 8px 0 var(--accent);
 }
 
 .receipt h3 {
@@ -591,7 +591,7 @@ h3 {
     height: 48px;
     border: 0;
     border-radius: 50%;
-    background-color: var(--matcha);
+    background-color: var(--accent);
     color: var(--dark);
     font-size: 20px;
     font-weight: 700;
@@ -634,7 +634,7 @@ label {
     display: block;
     width: 100%;
     padding: 12px 18px;
-    border: 1px solid rgba(246, 239, 217, 0.45);
+    border: 1px solid rgba(255, 241, 214, 0.45);
     border-radius: 999px;
     background-color: transparent;
     color: var(--cream);
@@ -643,7 +643,7 @@ label {
 }
 
 .textfield:focus {
-    outline: 2px solid var(--matcha);
+    outline: 2px solid var(--accent);
 }
 
 .menulayout {
@@ -661,7 +661,7 @@ label {
 
 .filterbutton {
     padding: 8px 20px;
-    border: 1px solid rgba(246, 239, 217, 0.45);
+    border: 1px solid rgba(255, 241, 214, 0.45);
     border-radius: 999px;
     background-color: transparent;
     color: var(--cream);
@@ -720,7 +720,7 @@ label {
     font-size: 17px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #5B7A2E;
+    color: #8A5E2B;
 }
 
 .menucard .price {
@@ -748,7 +748,7 @@ label {
 }
 
 .addbutton:hover {
-    background-color: #3E5A2F;
+    background-color: #5A4430;
     transform: scale(1.05);
 }
 
@@ -763,6 +763,10 @@ label {
     color: var(--dark);
     text-align: center;
     overflow: hidden;
+}
+
+.bliss .eyebrow {
+    color: #8A5E2B;
 }
 
 .bliss h2 {
@@ -798,7 +802,7 @@ label {
 }
 
 .tphoto {
-    background-color: #55703F;
+    background-color: #6A5238;
     background-image: url("images/menu-drinks.png");
     background-size: cover;
     background-position: center;
@@ -806,7 +810,7 @@ label {
 
 .tlight {
     border: 2px solid var(--dark);
-    background-color: #FBF7E8;
+    background-color: #FFF8E8;
     transform: rotate(2deg);
 }
 
@@ -835,7 +839,7 @@ label {
 
 .infolist li {
     padding: 10px 0;
-    border-bottom: 1px solid #CFC59F;
+    border-bottom: 1px solid #D9C49A;
 }
 
 .infolist strong {
@@ -845,12 +849,12 @@ label {
     letter-spacing: 0.1em;
     font-weight: 400;
     text-transform: uppercase;
-    color: #5B7A2E;
+    color: #8A5E2B;
 }
 
 .contactform {
     padding: 32px 28px;
-    background-color: var(--matchadeep);
+    background-color: var(--accentdeep);
     color: var(--dark);
 }
 
@@ -881,7 +885,7 @@ label {
 /* ---------- Footer ---------- */
 .footer {
     padding: 56px 0 110px 0;
-    border-top: 1px solid rgba(246, 239, 217, 0.2);
+    border-top: 1px solid rgba(255, 241, 214, 0.2);
 }
 
 .footerlayout {
@@ -907,7 +911,7 @@ label {
 }
 
 .footerlinks a:hover, .footer a:hover {
-    color: var(--matcha);
+    color: var(--accent);
 }
 
 .copyright {
@@ -931,7 +935,7 @@ label {
     position: fixed;
     inset: 0;
     z-index: 70;
-    background-color: rgba(10, 18, 8, 0.65);
+    background-color: rgba(18, 12, 8, 0.65);
 }
 
 .overlay.open {
@@ -973,7 +977,7 @@ label {
     display: flex;
     gap: 8px;
     padding: 12px 20px;
-    border-bottom: 1px solid #CFC59F;
+    border-bottom: 1px solid #D9C49A;
 }
 
 .step {
@@ -1007,7 +1011,7 @@ label {
     align-items: center;
     gap: 8px;
     padding: 10px 0;
-    border-bottom: 1px dashed #A89F7B;
+    border-bottom: 1px dashed #B09A74;
 }
 
 .linebuttons {
@@ -1029,7 +1033,7 @@ label {
 }
 
 .quantitybutton:hover {
-    background-color: var(--matcha);
+    background-color: var(--accent);
 }
 
 .ordertotal {
@@ -1053,7 +1057,7 @@ label {
 
 .drawerbody .textfield {
     margin-bottom: 14px;
-    border-color: rgba(27, 38, 24, 0.5);
+    border-color: rgba(35, 27, 20, 0.5);
     color: var(--dark);
 }
 
