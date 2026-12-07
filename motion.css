@@ -968,3 +968,17 @@ main {
     letter-spacing: 1cqw;
     font-size: 5cqw;
 }
+
+/* ---------- Coffee cup with the logo printed on it ---------- */
+.contactpic .cup { width: 100%; max-width: 300px; height: auto; overflow: visible; }
+.contactpic .cupname { font-family: var(--display); font-size: 52px; fill: #E8C98F; }
+.contactpic .cupest { font-family: Georgia, "Times New Roman", serif; font-size: 11px; letter-spacing: 3px; fill: #DDB97E; }
+.contactpic .cup .steam path { stroke-dasharray: 60; animation: steamup 3.2s ease-in-out infinite; }
+.contactpic .cup .st2 { animation-delay: 0.9s; }
+.contactpic .cup .st3 { animation-delay: 1.8s; }
+@keyframes steamup {
+    0% { stroke-dashoffset: 60; opacity: 0; transform: translateY(8px); }
+    40% { opacity: 0.8; }
+    100% { stroke-dashoffset: 0; opacity: 0; transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) { .contactpic .cup .steam path { animation: none; } }
