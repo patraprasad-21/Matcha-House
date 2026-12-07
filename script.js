@@ -468,22 +468,22 @@ for (let i = 0; i < galleryPanels.length; i++) {
 
 
 // ---------- Part 7: receipt reviews ----------
-// Real customer reviews still need to be added by the owner
+// Sample reviews written for this course project (not from real customers)
 const receipts = [
     {
-        bill: "Bill no. 001",
+        bill: "Bill no. 001 (sample)",
         topic: "Calm Study Spot",
-        text: "[TO REPLACE: Customer review about the seating and study vibe.]"
+        text: "Quiet corner, steady Wi-Fi and a matcha latte that lasts the whole assignment. I came for an hour and stayed for three. - Sample guest"
     },
     {
-        bill: "Bill no. 002",
+        bill: "Bill no. 002 (sample)",
         topic: "Fresh Drinks",
-        text: "[TO REPLACE: Customer review about matcha, coffee, or iced teas.]"
+        text: "The gelato matcha latte is the best thing on the menu. Smooth, not too sweet, and the iced teas are properly cold. - Sample guest"
     },
     {
-        bill: "Bill no. 003",
+        bill: "Bill no. 003 (sample)",
         topic: "Sweet Treats",
-        text: "[TO REPLACE: Customer review about cookies, tiramisu, or cakes.]"
+        text: "Warm chocolate chip cookie and a slice of tiramisu for under 150 rupees. Honest prices and generous portions. - Sample guest"
     }
 ];
 
