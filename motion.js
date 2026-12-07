@@ -390,6 +390,7 @@
 
 
     // ---------- 9: scroll effects ----------
+    const orderButton = pick(".floatorder");
     const progressBar = document.createElement("div");
     progressBar.className = "progress";
     document.body.append(progressBar);
@@ -422,6 +423,11 @@
 
             // Top progress bar
             progressBar.style.transform = `scaleX(${total > 0 ? scrolled / total : 0})`;
+
+            // Hide the floating Order button while the hero is on screen
+            if (orderButton) {
+                orderButton.classList.toggle("away", scrolled < viewHeight * 0.55);
+            }
 
             // Hero picture moves slower than the page
             if (hero && scrolled < viewHeight * 1.2) {
@@ -553,7 +559,6 @@
 
 
     // ---------- 12: adding to the order (picture flies to the order button) ----------
-    const orderButton = pick(".floatorder");
     const orderText = pick("#floatordertext");
 
     function burst(x, y) {

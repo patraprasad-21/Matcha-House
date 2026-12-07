@@ -866,3 +866,15 @@ main {
     font-size: 12px;
     line-height: 1.4;
 }
+
+
+/* Floating Order button waits until you scroll past the hero, so it never covers the hero card */
+.floatorder {
+    transition: opacity 0.35s, visibility 0.35s;
+}
+
+.mo .floatorder.away {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
