@@ -941,3 +941,50 @@ main {
     border-radius: 14px;
     box-shadow: 0 14px 30px rgba(35, 27, 20, 0.3);
 }
+
+/* ---------- Logo card fills its whole column ---------- */
+.contactpic {
+    background-image: linear-gradient(160deg, #5a463c, #2b211b) !important;
+    background-color: #3a2d26 !important;
+    margin: 28px 0;
+    border-radius: 26px;
+    box-shadow: inset 0 0 0 2px rgba(221, 185, 126, 0.55);
+}
+.contactpic::before {
+    left: 5%;
+    width: 90%;
+    box-shadow: none;
+    border-radius: 10px;
+}
+
+/* ---------- Logo card, built from text so it fits and stays sharp ---------- */
+.contactpic::before { display: none !important; }
+.contactpic {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 28px 16px;
+    text-align: center;
+    color: #DDB97E;
+}
+@media (min-width: 960px) {
+    .contactpic { display: flex !important; }
+}
+.contactpic .logoleaf { width: 34%; max-width: 130px; height: auto; }
+.contactpic .logoname {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(56px, 6.4vw, 100px);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    color: #E8C98F;
+}
+.contactpic .logoest {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: normal;
+    letter-spacing: 3px;
+    font-size: 16px;
+    color: #DDB97E;
+}
