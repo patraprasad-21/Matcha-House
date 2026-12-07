@@ -804,3 +804,65 @@ main {
 .gp2 {
     background-image: var(--b-cafesmall);
 }
+
+/* ---------- Simple menu: a small dropdown card instead of a full screen ---------- */
+.navoverlay {
+    inset: auto;
+    top: 78px;
+    right: 14px;
+    left: auto;
+    bottom: auto;
+    width: min(270px, calc(100vw - 28px));
+    padding: 14px;
+    justify-content: flex-start;
+    border: 1px solid rgba(255, 241, 214, 0.25);
+    border-radius: 22px;
+    background-color: rgba(35, 27, 20, 0.97);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.navoverlay.open {
+    animation: menupop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes menupop {
+    from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+}
+
+.navoverlay.open .biglink,
+.navoverlay.open .navinfo {
+    animation: none !important;
+}
+
+.navoverlay a.biglink {
+    padding: 7px 14px;
+    border-radius: 14px;
+    font-size: 30px;
+    line-height: 1.15;
+}
+
+.navoverlay a.biglink:hover {
+    background-color: var(--accent);
+    color: var(--dark);
+    transform: none;
+}
+
+.navoverlay .navclose {
+    position: static;
+    align-self: flex-end;
+    margin-bottom: 8px;
+    padding: 3px 14px 3px 3px;
+    font-size: 15px;
+}
+
+.navoverlay .navclose .dot {
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+}
+
+.navoverlay .navinfo {
+    margin: 10px 8px 2px 8px;
+    font-size: 12px;
+    line-height: 1.4;
+}

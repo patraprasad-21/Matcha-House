@@ -721,4 +721,12 @@
             }
         }, 30);
     });
+
+    // Clicking anywhere outside the small menu closes it
+    document.addEventListener("click", function (e) {
+        const menu = pick("#navoverlay");
+        if (menu.classList.contains("open") && !menu.contains(e.target) && !e.target.closest("#opennav")) {
+            menu.classList.remove("open");
+        }
+    });
 })();
