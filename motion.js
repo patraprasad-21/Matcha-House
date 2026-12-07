@@ -352,7 +352,7 @@
     }
 
     sizeCanvas();
-    const leafCount = isSmall ? 7 : 15;
+    const leafCount = isSmall ? 3 : 5;
     for (let i = 0; i < leafCount; i++) {
         leaves.push(makeLeaf(true));
     }
