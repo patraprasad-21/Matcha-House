@@ -135,11 +135,11 @@
                 </div>
             </div>
             <div class="pickrow" id="pickrow">
-                <article class="pick"><div class="pickimg pi1"></div><div class="pickbottom"><h3>Matcha</h3><a href="#menu">Order</a></div></article>
-                <article class="pick"><div class="pickimg pi2"></div><div class="pickbottom"><h3>Iced Latte</h3><a href="#menu">Order</a></div></article>
-                <article class="pick"><div class="pickimg pi3"></div><div class="pickbottom"><h3>Iced Teas</h3><a href="#menu">Order</a></div></article>
-                <article class="pick"><div class="pickimg pi4"></div><div class="pickbottom"><h3>Cookies &amp; Cake</h3><a href="#menu">Order</a></div></article>
-                <article class="pick"><div class="pickimg pi5"></div><div class="pickbottom"><h3>Coffee</h3><a href="#menu">Order</a></div></article>
+                <article class="pick"><div class="pickimg pi1"></div><div class="pickbottom"><h3>Matcha</h3><a href="#menu" data-pick="coffee">Order</a></div></article>
+                <article class="pick"><div class="pickimg pi2"></div><div class="pickbottom"><h3>Iced Latte</h3><a href="#menu" data-pick="coffee">Order</a></div></article>
+                <article class="pick"><div class="pickimg pi3"></div><div class="pickbottom"><h3>Iced Teas</h3><a href="#menu" data-pick="teas">Order</a></div></article>
+                <article class="pick"><div class="pickimg pi4"></div><div class="pickbottom"><h3>Cookies &amp; Cake</h3><a href="#menu" data-pick="desserts">Order</a></div></article>
+                <article class="pick"><div class="pickimg pi5"></div><div class="pickbottom"><h3>Coffee</h3><a href="#menu" data-pick="coffee">Order</a></div></article>
             </div>
         </section>
 
@@ -191,7 +191,7 @@
                     <div class="categorylist" id="categorylist">
                         <button type="button" class="filterbutton active" data-category="all">All items</button>
                         <button type="button" class="filterbutton" data-category="coffee">Matcha &amp; coffee</button>
-                        <button type="button" class="filterbutton" data-category="frappes">Frappes &amp; specials</button>
+                        <button type="button" class="filterbutton" data-category="frappes">Frappés &amp; specials</button>
                         <button type="button" class="filterbutton" data-category="teas">Iced &amp; specialty teas</button>
                         <button type="button" class="filterbutton" data-category="desserts">Desserts &amp; cookies</button>
                     </div>
@@ -266,7 +266,7 @@
                                 <button type="button" class="addbutton" data-name="Cappuccino" data-price="89">Add to order</button>
                             </article>
 
-                            <!-- Frappes & Specials -->
+                            <!-- Frappés & Specials -->
                             <article class="menucard" data-category="frappes">
                                 <div class="menuimg" style="background-image: var(--m-matcha-frappe)" role="img" aria-label="Matcha Frappé"></div>
                                 <p class="tag">Frappés &amp; Specials</p>
@@ -499,12 +499,13 @@
                             <input class="line" type="text" id="name" name="name" required minlength="2" maxlength="50">
 
                             <label for="phone">Phone number</label>
-                            <input class="line" type="text" id="phone" name="phone" required minlength="10" maxlength="10">
+                            <input class="line" type="text" id="phone" name="phone" required pattern="[0-9]{10}" title="Enter a 10 digit phone number" inputmode="numeric" minlength="10" maxlength="10">
 
                             <label for="message">Message</label>
                             <textarea class="line" id="message" name="message" rows="3" required minlength="10" maxlength="500"></textarea>
 
                             <button type="submit" class="pill pillcream"><span class="dot">→</span>Send message</button>
+                            <p class="formstatus" id="formstatus" role="status"></p>
                         </form>
                     </div>
                 </div>

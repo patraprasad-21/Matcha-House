@@ -527,3 +527,35 @@ document.getElementById("picknext").addEventListener("click", function () {
 document.getElementById("pickprev").addEventListener("click", function () {
     pickRow.scrollBy({ left: -280, behavior: "smooth" });
 });
+
+
+// ---------- Part 9: Signature Picks open the matching menu category ----------
+const pickRowLinks = document.getElementById("pickrow");
+
+pickRowLinks.addEventListener("click", function (e) {
+    const category = e.target.getAttribute("data-pick");
+
+    // Ignore clicks that are not on an Order link
+    if (category === null) {
+        return;
+    }
+
+    // Clear the search box, then press the matching category button
+    searchBox.value = "";
+    for (const button of filterButtons) {
+        if (button.getAttribute("data-category") === category) {
+            button.click();
+        }
+    }
+});
+
+
+// ---------- Part 10: contact form message ----------
+// The form opens the visitor's email app. It cannot send an email by itself,
+// so the message says exactly that.
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("formstatus");
+
+contactForm.addEventListener("submit", function () {
+    formStatus.textContent = "Opening your email app. If nothing opens, email us at patraprasad599@gmail.com.";
+});

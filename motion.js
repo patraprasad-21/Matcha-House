@@ -209,6 +209,14 @@
         );
         // Start in the middle so it can also run backwards smoothly
         marqueeAnimation.currentTime = 1000000;
+
+        // Pause the band while the mouse is over it
+        marquee.addEventListener("mouseenter", function () {
+            marqueeAnimation.pause();
+        });
+        marquee.addEventListener("mouseleave", function () {
+            marqueeAnimation.play();
+        });
     }
 
 
