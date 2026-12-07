@@ -358,7 +358,12 @@
     }
     window.addEventListener("resize", sizeCanvas);
 
+    const leafMenu = document.getElementById("menu");
     function drawLeaves() {
+        const menuBox = leafMenu.getBoundingClientRect();
+        const overMenu = menuBox.top < window.innerHeight && menuBox.bottom > 0;
+        canvas.style.opacity = overMenu ? "0" : "1";
+        canvas.style.transition = "opacity 0.4s";
         if (!document.hidden) {
             context.clearRect(0, 0, canvas.width, canvas.height);
 
