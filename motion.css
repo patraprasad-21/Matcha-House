@@ -989,15 +989,15 @@ main {
     .hero h1, .mo .hero h1 { font-size: clamp(40px, 15vw, 64px) !important; }
 }
 
-/* ---------- "& calm moments": elegant italic serif in the theme's tan ---------- */
+/* ---------- "& calm moments": clean Bebas Neue in the theme's tan ---------- */
 .hero h1 .hline:last-child {
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-    font-style: italic;
-    font-weight: 700;
-    text-transform: none;
-    letter-spacing: 0;
+    font-family: "Bebas Neue", "Anton", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     color: var(--accent);
-    font-size: 0.62em;
-    line-height: 1.15;
-    padding-top: 0.12em;
+    font-size: 0.95em;
+    line-height: 1;
+    padding-top: 0.06em;
 }
