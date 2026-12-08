@@ -1001,3 +1001,8 @@ main {
     line-height: 1;
     padding-top: 0.06em;
 }
+
+/* ---------- Top bar: full strength at the top, slightly faded while scrolling ---------- */
+.topbar { transition: opacity 0.35s ease; }
+.topbar.faded { opacity: 0.3; }
+.topbar.faded:hover, .topbar.faded:focus-within { opacity: 1; }

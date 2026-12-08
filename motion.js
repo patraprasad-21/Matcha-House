@@ -418,6 +418,7 @@
 
     let lastScroll = window.scrollY;
     let scrollSpeed = 0;
+    const topBar = document.querySelector(".topbar");
     let waiting = false;
 
     function onScroll() {
@@ -430,6 +431,7 @@
             const scrolled = window.scrollY;
             const viewHeight = window.innerHeight;
             const total = document.documentElement.scrollHeight - viewHeight;
+            topBar.classList.toggle("faded", scrolled > 60);
 
             scrollSpeed = scrolled - lastScroll;
             lastScroll = scrolled;
