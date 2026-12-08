@@ -1006,3 +1006,75 @@ main {
 .topbar { transition: opacity 0.35s ease; }
 .topbar.faded { opacity: 0.3; }
 .topbar.faded:hover, .topbar.faded:focus-within { opacity: 1; }
+
+/* ---------- Ratings panel (sample ratings) ---------- */
+.ratings {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 48px;
+    padding: 32px;
+    border-radius: 28px;
+    background: var(--cream);
+    color: var(--dark);
+}
+@media (min-width: 900px) {
+    .ratings { grid-template-columns: 0.8fr 1.1fr 1.1fr; padding: 40px; gap: 36px; }
+    .ratingtags, .ratingnote { grid-column: 1 / -1; }
+}
+.ratings .eyebrow { color: var(--accentdeep); }
+.ratings .bignumber {
+    font-family: var(--display);
+    font-size: clamp(72px, 9vw, 120px);
+    line-height: 1;
+    margin: 4px 0;
+}
+.ratings .bignumber span { font-size: 0.3em; color: #6b5a48; margin-left: 4px; }
+.ratings .stars { color: var(--accentdeep); font-size: 26px; letter-spacing: 3px; margin: 0 0 8px; }
+.ratings .ratingcount { font-size: 15px; margin: 0; }
+.ratings .ratinghead {
+    font-family: var(--display);
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accentdeep);
+    margin: 0 0 12px;
+}
+.ratings .barrow {
+    display: grid;
+    grid-template-columns: 120px 1fr 44px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+.ratings .barrow b { text-align: right; }
+.ratings .bar { height: 10px; border-radius: 999px; background: #e7d6b4; overflow: hidden; }
+.ratings .bar i {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accentdeep), var(--accent));
+    transform-origin: left;
+}
+.js .ratings .bar i { transform: scaleX(0); transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s; }
+.js .ratings.visible .bar i { transform: scaleX(1); }
+.ratings .ratingtags ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; }
+.ratings .ratingtags li {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--accentdeep);
+    font-size: 14px;
+    font-weight: 600;
+}
+.ratings .ratingnote { margin: 0; font-size: 13px; color: #6b5a48; }
+
+/* ---------- Project note in the footer ---------- */
+.projectnote {
+    max-width: 900px;
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.75;
+}
